@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int                @id @default(autoincrement())
+  username        String             @unique
+  name            String
+  email           String?            @unique
+  phone           String?
+  password        String
+  isActive        Boolean            @default(true) @map("is_active")
+  maxSessionCount Int?               @map("max_session_count")
+  version         Int                @default(1)
+  createdAt       DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+  roles           UserRoleMapping[]
+  sessions        Session[]
+  settings        UserSettings?
+  connections     BrokerConnection[]
+
+  @@map("avx_users")
+}
+
+model UserSettings {
+  userId Int     @id @map("user_id")
+  user   User    @relation(fields: [userId], references: [id])
+  dark   Boolean @default(false)
+  color  String  @default("#087d79")
+
+  @@map("avx_user_settings")
+}
+
+model Settings {
+  id              Int @id
+  maxSessionCount Int @default(3) @map("max_session_count")
+
+  @@map("avx_settings")
+}
+
+model Role {
+  id          Int                     @id @default(autoincrement())
+  name        String                  @unique
+  admin       Boolean                 @default(false)
+  version     Int                     @default(1)
+  users       UserRoleMapping[]
+  permissions RolePermissionMapping[]
+
+  @@map("avx_roles")
+}
+
+model PermissionCategory {
+  id          Int          @id @default(autoincrement())
+  name        String       @unique
+  permissions Permission[]
+
+  @@map("avx_permission_categories")
+}
+
+model Permission {
+  id         Int                     @id @default(autoincrement())
+  code       String                  @unique
+  categoryId Int                     @map("category_id")
+  category   PermissionCategory      @relation(fields: [categoryId], references: [id])
+  roles      RolePermissionMapping[]
+
+  @@map("avx_permissions")
+}
+
+model UserRoleMapping {
+  id     Int  @id @default(autoincrement())
+  userId Int  @map("user_id")
+  roleId Int  @map("role_id")
+  user   User @relation(fields: [userId], references: [id])
+  role   Role @relation(fields: [roleId], references: [id])
+
+  @@unique([userId, roleId])
+  @@map("avx_user_role_mappings")
+}
+
+model RolePermissionMapping {
+  roleId       Int        @map("role_id")
+  permissionId Int        @map("permission_id")
+  role         Role       @relation(fields: [roleId], references: [id])
+  permission   Permission @relation(fields: [permissionId], references: [id])
+
+  @@id([roleId, permissionId])
+  @@map("avx_role_permission_mappings")
+}
+
+model Session {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           Int       @map("user_id")
+  roleId           Int       @map("role_id")
+  user             User      @relation(fields: [userId], references: [id])
+  refreshTokenHash String    @map("refresh_token_hash")
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz
+  userAgent        String    @map("user_agent")
+  ip               String
+
+  @@index([userId, revokedAt, expiresAt])
+  @@map("avx_sessions")
+}
+
+model LoginHistory {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  action    String
+  ip        String
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([userId, createdAt])
+  @@map("avx_login_history")
+}
+
+model Broker {
+  code        String             @id
+  name        String
+  connections BrokerConnection[]
+
+  @@map("avx_brokers")
+}
+
+model BrokerConnection {
+  id          Int                   @id @default(autoincrement())
+  userId      Int                   @map("user_id")
+  user        User                  @relation(fields: [userId], references: [id])
+  code        String
+  broker      Broker                @relation(fields: [code], references: [code])
+  name        String
+  clientId    String?               @map("client_id")
+  status      String                @default("SAVED")
+  revision    Int                   @default(0)
+  credentials String?
+  session     String?
+  expiresAt   DateTime?             @map("expires_at") @db.Timestamptz
+  checkedAt   DateTime?             @map("checked_at") @db.Timestamptz
+  latency     Int?
+  logs        BrokerConnectionLog[]
+
+  @@unique([userId, name])
+  @@map("avx_broker_connections")
+}
+
+model BrokerConnectionLog {
+  id           Int              @id @default(autoincrement())
+  connectionId Int              @map("connection_id")
+  connection   BrokerConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  message      String
+  createdAt    DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([connectionId, createdAt])
+  @@map("avx_broker_connection_logs")
+}

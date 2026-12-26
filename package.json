@@ -1,0 +1,25 @@
+{
+  "name": "aurevionix",
+  "version": "1.0.0",
+  "description": "Aurevionix Trading Platform",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "dev": "concurrently -k \"pnpm --filter avx-service run dev\" \"pnpm --filter avx-ui run dev\"",
+    "dev:backend": "pnpm --filter avx-service run dev",
+    "dev:frontend": "pnpm --filter avx-ui run dev",
+    "build": "pnpm --filter avx-service run build && pnpm --filter avx-ui run build",
+    "build:backend": "pnpm --filter avx-service run build",
+    "build:frontend": "pnpm --filter avx-ui run build",
+    "start": "pnpm --filter avx-service run start",
+    "p:gen": "pnpm --filter avx-service run p:gen",
+    "p:mig": "pnpm --filter avx-service run p:mig",
+    "p:deploy": "pnpm --filter avx-service run p:deploy",
+    "p:status": "pnpm --filter avx-service run p:status",
+    "p:seed": "pnpm --filter avx-service run p:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "prettier": "^3.6.0"
+  }
+}
