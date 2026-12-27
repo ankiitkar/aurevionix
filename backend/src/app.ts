@@ -29,7 +29,10 @@ app.use((req, res, next) => {
   }
   requestStorage.run({ traceId: randomUUID() }, next);
 });
-app.use(express.json({ limit: "40kb" }));
+const bodyParser = express.json({ limit: "40kb" });
+app.use((req, res, next) =>
+  req.path === "/api/v1/research" ? next() : bodyParser(req, res, next),
+);
 registerRoutes(app);
 const errorHandler: ErrorRequestHandler = (e, req, res, next) => {
   let status = 500,

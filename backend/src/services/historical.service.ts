@@ -1,3 +1,4 @@
+import { upKey } from "./instruments.service.js";
 import { assert, ErrorHandler } from "../config/requestContext.js";
 import { find } from "../repository/broker.repository.js";
 import { open } from "../utils/vault.js";
@@ -24,7 +25,66 @@ export async function historical({
   to,
 }: HistoricalInput) {
   const c = await find(id);
-  assert(c.code === "ZERODHA", "Select a Zerodha connection.");
+  if (c.code === "UPSTOX") {
+    assert(c.credentials, "Enter Upstox credentials first");
+    const { analyticsToken } = open(
+      c.credentials,
+      [c.userId, c.id, c.code].join(":"),
+    );
+    const instrument = upKey(symbol);
+    const unit = {
+      minute: "minutes/1",
+      "3minute": "minutes/3",
+      "30minute": "minutes/30",
+      "5minute": "minutes/5",
+      "15minute": "minutes/15",
+      "60minute": "hours/1",
+      day: "days/1",
+    }[interval];
+    const start = Date.now();
+    const response = await fetch(
+      "https://api.upstox.com/v3/historical-candle/" +
+        encodeURIComponent(instrument) +
+        "/" +
+        unit +
+        "/" +
+        to +
+        "/" +
+        from,
+      {
+        headers: { Authorization: "Bearer " + analyticsToken },
+        signal: AbortSignal.timeout(24000),
+        redirect: "error",
+      },
+    ).catch(() => {
+      throw new ErrorHandler(502, "Upstox unavailable");
+    });
+    assert(
+      response.ok,
+      "Upstox history request failed (HTTP " +
+        response.status +
+        "). Check plan, dates and instrument.",
+      502,
+    );
+    const rows: unknown = (await response.json())?.data?.candles;
+    assert(
+      Array.isArray(rows) && rows.length,
+      "No Upstox candles for " + from + " to " + to,
+      422,
+    );
+    const candles: unknown[] = rows.map((r) =>
+      Array.isArray(r) ? r.slice(0, 6) : null,
+    );
+    assert(candles.every(valid), "Malformed Upstox candles", 502);
+    return {
+      symbol,
+      instrument,
+      interval,
+      elapsed: Date.now() - start,
+      candles: candles.sort((a, b) => Date.parse(a[0]) - Date.parse(b[0])),
+    };
+  }
+  assert(c.code === "ZERODHA", "Select a Zerodha or Upstox connection.");
   assert(
     c.credentials && c.session && c.expiresAt && +c.expiresAt > Date.now(),
     "Session missing or expired. Select Connect and sign in to Kite.",

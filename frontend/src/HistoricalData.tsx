@@ -1,3 +1,4 @@
+import { InstrumentSearch } from "./InstrumentSearch";
 import { useState, useRef } from "react";
 import {
   Alert,
@@ -35,6 +36,8 @@ const price = (value: number) =>
   });
 const intervals = {
   minute: "1 minute",
+  "3minute": "3 minutes",
+  "30minute": "30 minutes",
   "5minute": "5 minutes",
   "15minute": "15 minutes",
   "60minute": "1 hour",
@@ -210,7 +213,7 @@ export function HistoricalData({ id, name }: { id: number; name: string }) {
         <DialogContent>
           <Stack spacing={2}>
             <Typography color="text.secondary" variant="body2">
-              {name} · Zerodha Kite · Read-only preview
+              {name} · Read-only preview
             </Typography>
             <Box
               sx={{
@@ -224,16 +227,12 @@ export function HistoricalData({ id, name }: { id: number; name: string }) {
                 pt: 1,
               }}
             >
-              <TextField
-                select
-                disabled={busy}
-                label="Index"
+              <InstrumentSearch
+                id={id}
                 value={form.symbol}
-                onChange={(e) => change("symbol", e.target.value)}
-              >
-                <MenuItem value="NSE:NIFTY 50">NIFTY 50 · NSE</MenuItem>
-                <MenuItem value="BSE:SENSEX">SENSEX · BSE</MenuItem>
-              </TextField>
+                disabled={busy}
+                select={(v) => change("symbol", v)}
+              />
               <TextField
                 select
                 disabled={busy}

@@ -6,9 +6,10 @@ import {
 } from "../../utils/joi.utils.js";
 import { validateRequest } from "../../middlewares/validation.middleware.js";
 
-const symbols = { nifty: "NSE:NIFTY 50", sensex: "BSE:SENSEX" } as const;
 const intervals = {
   minute: "minute",
+  three: "3minute",
+  thirty: "30minute",
   five: "5minute",
   fifteen: "15minute",
   hour: "60minute",
@@ -16,7 +17,7 @@ const intervals = {
 } as const;
 export interface HistoricalInput {
   id: number;
-  symbol: (typeof symbols)[keyof typeof symbols];
+  symbol: string;
   interval: (typeof intervals)[keyof typeof intervals];
   from: string;
   to: string;
@@ -32,7 +33,7 @@ const day = (label: string) =>
     });
 export const historicalSchema = Joi.object<HistoricalInput>({
   id: idRequired("Connection"),
-  symbol: enumRequired("Instrument", symbols),
+  symbol: strRequired("Instrument", 2, 100).pattern(/^[A-Z_]+[:|][^\r\n]+$/),
   interval: enumRequired("Interval", intervals),
   from: day("From"),
   to: day("To"),

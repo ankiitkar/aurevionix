@@ -114,9 +114,10 @@ export function Brokers({ overview = false }) {
                       {busy === c.id ? "Working…" : "Connect"}
                     </Button>
                   )}
-                  {c.code === "ZERODHA" && can("BROKER_CHECK") && (
-                    <HistoricalData id={c.id} name={c.name} />
-                  )}
+                  {["ZERODHA", "UPSTOX"].includes(c.code) &&
+                    can("BROKER_CHECK") && (
+                      <HistoricalData id={c.id} name={c.name} />
+                    )}
                   {can("BROKER_CHECK") && (
                     <Button disabled={!!busy} onClick={() => run(c, "check")}>
                       Check connection

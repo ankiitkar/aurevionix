@@ -1,6 +1,32 @@
+
+# Node.js
 node_modules/
 dist/
+
+# Environment variables
 .env
 .env.*
 !.env.example
+
+# Logs
 *.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+
+# AI research storage
+ai-engine/store/
+ai-engine/mlruns/
+ai-engine/mlartifacts/
+
+# Generated datasets
+*.parquet
+*.duckdb
+*.duckdb.wal

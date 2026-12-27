@@ -1,3 +1,4 @@
+import { Research } from "./Research";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -47,6 +48,7 @@ import {
   Profile,
 } from "./Manage";
 import { Brokers } from "./Brokers";
+// @ts-expect-error CSS is loaded by the bundler; it has no TypeScript declarations.
 import "./style.css";
 function Logo() {
   return (
@@ -112,6 +114,7 @@ function Home() {
 const pages = [
   ["Dashboard", LayoutDashboard, "DASHBOARD_VIEW", <Home />],
   ["Brokers", PlugZap, "BROKER_VIEW", <Brokers />],
+  ["Research", Activity, "BROKER_CHECK", <Research />],
   ["Overview", Network, "BROKER_OVERVIEW", <Brokers overview />],
   ["Users", Users, "USER_VIEW", <Directory />],
   ["Roles", ShieldCheck, "ROLE_VIEW", <Roles />],
@@ -131,7 +134,9 @@ function Shell() {
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
-  const menu = pages.filter((p) => !p[2] || can(p[2]));
+  const menu = pages.filter(
+    (p) => (!p[2] || can(p[2])) && (p[0] !== "Research" || can("BROKER_VIEW")),
+  );
   const chosen = menu.find((p) => p[0] === page) ?? menu[0];
   const nav = (
     <aside>
@@ -162,7 +167,9 @@ function Shell() {
       <div className="desktop">{nav}</div>
       <Drawer
         sx={{
-          "& .MuiDrawer-paper": { backgroundColor: me.settings?.dark ? "#19222e" : "white" },
+          "& .MuiDrawer-paper": {
+            backgroundColor: me.settings?.dark ? "#19222e" : "white",
+          },
         }}
         open={mobile}
         onClose={() => toggle(false)}
