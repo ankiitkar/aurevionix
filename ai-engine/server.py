@@ -17,9 +17,58 @@ ID = r"^[0-9a-f]{32}$"
 lock = threading.RLock()
 
 
+class Rule(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    name: str = Field(pattern="^[A-Za-z0-9][A-Za-z0-9 _-]{0,59}$")
+    conditions: list[tuple[str, Literal[-1, 1]]] = Field(min_length=1, max_length=6)
+    side: Literal[-1, 1]
+
+
 class Command(BaseModel):
+    connectionId: int | None = Field(None, gt=0)
+    roleId: int | None = Field(None, gt=0)
+    pointStop: float = Field(10, gt=0, le=100)
+    calls: int = Field(5, ge=1, le=100)
+    lossPct: float = Field(1, gt=0, le=100)
+    rule: Rule | None = None
+    section: Literal[
+        "patterns",
+        "studies",
+        "daily",
+        "decisions",
+        "forward",
+        "portfolio",
+        "shadow",
+        "execution",
+        "pointTrades",
+        "pointForecasts",
+        "dailySignals",
+        "verification",
+        "registry",
+        "screen",
+        "variants",
+        "contexts",
+        "master",
+    ] = "patterns"
+
     model_config = ConfigDict(extra="forbid")
     action: Literal[
+        "knowledge",
+        "desk",
+        "configureDesk",
+        "watchDesk",
+        "stopDesk",
+        "closePaper",
+        "learn",
+        "evidence",
+        "activate",
+        "teach",
+        "manual",
+        "scheduleOff",
+        "agent",
+        "replay",
+        "observe",
+        "agentChart",
         "list",
         "upload",
         "append",
@@ -30,13 +79,41 @@ class Command(BaseModel):
         "cancel",
         "sentiment",
         "report",
+        "bookmark",
+        "example",
+        "chart",
     ]
+    bars: list[tuple[int, float, float, float, float, float]] = Field(
+        default_factory=list, max_length=375
+    )
     ref: str | None = Field(None, pattern=ID)
     dataset: str | None = Field(None, pattern=ID)
     strategy: str | None = Field(None, pattern=ID)
     frames: list[int] = Field(default_factory=list, max_length=24)
     extend: str | None = Field(None, pattern=ID)
-    pipeline: bool = False
+    minWin: float = Field(50, ge=50, le=100)
+    trade: int = Field(0, ge=0)
+    candidate: int = Field(0, ge=0, le=499)
+    saved: bool = False
+    period: Literal[
+        "reserved",
+        "1d",
+        "3d",
+        "7d",
+        "15d",
+        "1m",
+        "3m",
+        "6m",
+        "12m",
+        "24m",
+        "60m",
+        "custom",
+        "all",
+    ] = "reserved"
+    since: date | None = None
+    until: date | None = None
+    compare: list[float] = Field(default_factory=list, max_length=5)
+    reinvest: bool = True
     context: list[str] = Field(default_factory=list, max_length=8)
     modelId: str | None = Field(None, pattern=ID)
     sentiment: str | None = Field(None, pattern=ID)
@@ -46,6 +123,11 @@ class Command(BaseModel):
     rights: bool = False
     minutes: int = Field(1440, ge=1, le=1440)
     chunk: str = Field("", max_length=1500000)
+    auditTask: int = Field(2, ge=0, le=23)
+    auditRegime: int = Field(-1, ge=-1, le=2)
+    auditBand: int = Field(-1, ge=-1, le=19)
+    auditSort: Literal["highest", "latest", "earliest"] = "highest"
+    auditLimit: int = Field(50, ge=1, le=2000)
     offset: int = Field(0, ge=0)
     model: Literal[
         "auto", "ridge", "xgboost", "lightgbm", "gru", "pysr", "ensemble"
@@ -84,8 +166,24 @@ def item(p, full=False):
     cfg = read(p / "config.json")
     status = read(p / "state.json")
     result = read(p / "result.json") if status["status"] == "done" else {}
+    if cfg["action"] == "build" and status["status"] == "done":
+        if "candidates" not in result:
+            result["candidates"] = [
+                dict(candidate=0, rules=result["rules"], legacy=True)
+            ]
+        result["saved"] = read(p / "saved.json") if (p / "saved.json").exists() else []
+    if full and cfg["action"] == "test" and status["status"] == "done":
+        if (p / "trades.json").exists():
+            result["ledger"] = read(p / "trades.json")
+        if (p / "example.json").exists():
+            result["example"] = read(p / "example.json")
+    if cfg["action"] == "replay" and status["status"] == "done":
+        if full:
+            result["ledger"] = read(p / "trades.json")
+        else:
+            result.pop("daily", None)
     if not full:
-        for k in ("curve", "monthly", "yearly", "events"):
+        for k in ("curve", "monthly", "yearly", "events", "breakdown", "comparison"):
             result.pop(k, None)
     if (p / "began").exists():
         started = (p / "began").stat().st_mtime
@@ -108,6 +206,7 @@ def work(p):
     cfg = read(p / "config.json")
     env = {
         **os.environ,
+        "AVX_WORKER": "1",
         **{
             k: str(cfg["cpu"])
             for k in (
@@ -119,6 +218,7 @@ def work(p):
             )
         },
     }
+    env.pop("KITE_API_SECRET", None)
     with (p / "worker.log").open("w") as log:
         proc = subprocess.Popen(
             [sys.executable, str(Path(__file__).with_name("worker.py")), str(p)],
@@ -128,6 +228,14 @@ def work(p):
         )
         root = psutil.Process(proc.pid)
         while proc.poll() is None:
+            if os.getenv("AVX_V2"):
+                import desk
+
+                if desk.in_session():
+                    proc.kill()
+                    proc.wait()
+                    state(p, "failed", "Market opened. Resubmit after close.")
+                    return
             try:
                 processes = root.children(recursive=True) + [root]
                 used = sum(x.memory_info().rss for x in processes if x.is_running())
@@ -153,6 +261,11 @@ def work(p):
 
 def worker(stop):
     while not stop.wait(0.5):
+        if os.getenv("AVX_V2"):
+            import desk
+
+            if desk.in_session():
+                continue
         with lock:
             files = sorted(
                 ROOT.glob("*/*/state.json"), key=lambda x: x.parent.stat().st_ctime
@@ -179,6 +292,23 @@ async def life(app):
         threading.Thread(target=worker, args=(stop,), daemon=True)
         for _ in range(max(1, min(2, int(os.getenv("AVX_WORKERS", "1")))))
     ]
+    if os.getenv("AVX_V2"):
+        import desk
+
+        threads.append(
+            threading.Thread(target=desk.housekeeping, args=(stop,), daemon=True)
+        )
+    else:
+        import paper
+
+        threads.append(
+            threading.Thread(target=paper.loop, args=(ROOT, lock, stop), daemon=True)
+        )
+    from candle_jobs import schedule
+
+    threads.append(
+        threading.Thread(target=schedule, args=(ROOT, lock, stop), daemon=True)
+    )
     for t in threads:
         t.start()
     yield
@@ -201,6 +331,37 @@ def command(user: int, q: Command, x_key: str = Header()):
     folder.mkdir(exist_ok=True, parents=True)
     with lock:
         a = q.action
+        if a in ("desk", "watchDesk", "configureDesk", "stopDesk", "closePaper"):
+            import paper
+
+            require(q.connectionId and q.roleId)
+            try:
+                return paper.command(folder, q)
+            except ValueError as exc:
+                raise HTTPException(400, str(exc))
+        if a in (
+            "knowledge",
+            "learn",
+            "teach",
+            "manual",
+            "evidence",
+            "activate",
+            "scheduleOff",
+        ):
+            from candle_jobs import settings
+
+            if a in ("learn", "activate", "scheduleOff"):
+                require(q.connectionId and q.roleId)
+            if a in ("manual", "teach"):
+                require(q.rule)
+            if a in ("evidence", "activate"):
+                require(
+                    q.ref and q.trade <= 1 and (folder / q.ref / "state.json").exists()
+                )
+            try:
+                return settings(folder, q)
+            except ValueError as error:
+                raise HTTPException(400, str(error))
         if a == "list":
             return dict(
                 fields=FIELDS,
@@ -242,6 +403,103 @@ def command(user: int, q: Command, x_key: str = Header()):
             require(job["status"] == "done" and job["action"] == kind)
             return job
 
+        if a == "agent":
+            data = parent(q.dataset, "import")
+            require(
+                data["category"] == "candles" and data["minutes"] == 1,
+                "Choose 1 minute candles",
+            )
+            q.symbol = data["symbol"]
+            q.minutes = 1
+            q.model = "lightgbm"
+        if a == "agentChart":
+            parent(q.ref, "replay")
+            import numpy as np
+
+            src = folder / q.ref
+            rows = read(src / "trades.json")
+            require(q.trade < len(rows))
+            r = rows[q.trade]
+            bars = np.load(src / "bars.npy", mmap_mode="r")
+            return dict(bars=bars[max(0, r["index"] - 12) : r["last"] + 4].tolist())
+        if a in ("observe", "replay"):
+            model = parent(q.modelId, "agent")
+            if a == "observe":
+                require(model["symbol"] == q.symbol)
+                from agent import monitor
+
+                return monitor(
+                    folder / q.modelId, q.bars, q.slip + q.tax + q.fees + q.brokerage
+                )
+            require(
+                "capital" in q.model_fields_set
+                and q.period in ("reserved", "1d", "3d", "7d", "15d", "1m")
+            )
+            q.symbol = model["symbol"]
+        if a == "chart":
+            from experiments import trade_chart
+
+            require(
+                q.ref and (folder / q.ref / "positions.npy").exists(),
+                "Chart unavailable for this test",
+            )
+            data = trade_chart(folder / q.ref, q.trade)
+            require(data, "Unknown trade")
+            return dict(example=data)
+        if a in ("bookmark", "example", "test"):
+            job = parent(q.strategy, "build")
+            require(
+                any(r["candidate"] == q.candidate for r in job["result"]["candidates"]),
+                "Unknown candidate",
+            )
+            src = folder / q.strategy
+            if a == "bookmark":
+                saved = set(job["result"]["saved"])
+                (saved.add if q.saved else saved.discard)(q.candidate)
+                save(src / "saved.json", sorted(saved))
+                return dict(saved=q.saved)
+            if a == "example":
+                file = src / f"example-{q.candidate}.json"
+                from validation_chart import recover_chart
+
+                if file.exists():
+                    return dict(example=read(file))
+                try:
+                    candidate = next(
+                        r
+                        for r in job["result"]["candidates"]
+                        if r["candidate"] == q.candidate
+                    )
+                    recovered = recover_chart(src, job, candidate)
+                    if recovered:
+                        save(file, recovered)
+                        return dict(example=read(file))
+                    return dict(
+                        example=None,
+                        chartMessage="No validation entry met the saved signal and sizing rules. Run Test strategy to inspect another period.",
+                    )
+                except Exception:
+                    import logging
+
+                    logging.exception("Validation chart recovery failed")
+                    return dict(
+                        example=None,
+                        chartMessage="Could not match the original candles and validation forecasts. Restore the original dataset and model folders under ai-engine/store, or train and generate a new strategy.",
+                    )
+            chosen = next(
+                r for r in job["result"]["candidates"] if r["candidate"] == q.candidate
+            )
+            require(
+                chosen.get("legacy") or chosen["winPct"] >= job.get("minWin", 50),
+                "Candidate below minimum win rate",
+            )
+            require("capital" in q.model_fields_set, "Enter research capital")
+            require(all(0 < v <= 1e12 for v in q.compare))
+            require(
+                q.period != "custom" or (q.since and q.until and q.since <= q.until),
+                "Select a valid custom range",
+            )
+            q.symbol = job.get("symbol", "")
         if q.extend:
             previous = parent(q.extend, "import")
             require(
@@ -300,14 +558,32 @@ def command(user: int, q: Command, x_key: str = Header()):
                 "Select one matching chain",
             )
         if a == "build":
-            parent(q.modelId, "train")
-        if a == "test":
-            parent(q.strategy, "build")
+            q.symbol = parent(q.modelId, "train").get("symbol", "")
         if a != "train":
             q.context = []
         p = folder / uuid.uuid4().hex
         p.mkdir()
-        cfg = q.model_dump(mode="json", exclude={"chunk", "offset", "ref"})
+        cfg = q.model_dump(mode="json", exclude={"bars", "chunk", "offset", "ref"})
+        if a not in ("test", "replay"):
+            for k in (
+                "capital",
+                "compare",
+                "candidate",
+                "slip",
+                "fees",
+                "tax",
+                "brokerage",
+                "period",
+                "reinvest",
+                "since",
+                "until",
+            ):
+                cfg.pop(k, None)
+        if a != "build":
+            for k in ("trials", "minWin"):
+                cfg.pop(k, None)
+        cfg.pop("saved", None)
+        cfg.pop("trade", None)
         cfg.update(action="import" if a == "upload" else a, created=time.time())
         save(p / "config.json", cfg)
         state(p, "uploading" if a == "upload" else "queued", "Waiting")

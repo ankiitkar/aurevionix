@@ -41,7 +41,7 @@ def test_research(tmp_path, monkeypatch, with_export):
     for i in range(900):
         price = 100 + 4 * np.sin(i / 6)
         rows.append(
-            f"{dt.date(2018, 1, 1) + dt.timedelta(days=i)}T00:00:00Z,{price},106,94,{price},100"
+            f"{dt.date(2018, 1, 1) + dt.timedelta(days=i)}T00:00:00Z,{price},{price + 0.1},{price - 0.1},{price},100"
         )
     request(
         "append", ref=data, chunk=base64.b64encode("\n".join(rows).encode()).decode()
@@ -67,8 +67,43 @@ def test_research(tmp_path, monkeypatch, with_export):
     else:
         assert metrics["onnxUnavailable"] == "ImportError"
     strategy = request("build", modelId=model)["id"]
-    assert len(run(strategy)["folds"]) == 3
-    report = run(request("test", strategy=strategy)["id"])
+    built = run(strategy)
+    assert len(built["candidates"]) > 1
+    choice = next(r for r in built["candidates"] if r["winPct"] >= 50)
+    rejected = next(r for r in built["candidates"] if r["winPct"] < 50)
+    assert (
+        client.post(
+            "/research/1",
+            json=dict(
+                action="test",
+                strategy=strategy,
+                candidate=rejected["candidate"],
+                capital=50000,
+            ),
+            headers=headers,
+        ).status_code
+        == 400
+    )
+    assert len(choice["folds"]) == 3
+    assert "capital" not in read(tmp_path / "1" / strategy / "config.json")
+    args = dict(strategy=strategy, candidate=choice["candidate"])
+    assert request("example", **args)["example"]["candles"]
+    request("bookmark", saved=True, **args)
+    assert request("report", ref=strategy)["result"]["saved"] == [choice["candidate"]]
+    assert (
+        client.post(
+            "/research/2", json=dict(action="example", **args), headers=headers
+        ).status_code
+        == 400
+    )
+    assert (
+        client.post(
+            "/research/1", json=dict(action="test", **args), headers=headers
+        ).status_code
+        == 400
+    )
+    report = run(request("test", **args, capital=50000, compare=[10000, 25000])["id"])
+    assert len(report["comparison"]) == 2
     assert report["trades"] and report["curve"]
     assert (
         abs(

@@ -1,86 +1,62 @@
-# Aurevionix | Accounts and broker connections
+# Aurevionix V2 · paper desk
 
-Local Windows project. One Express process serves the built React interface and API on http://127.0.0.1:8000. Designed for multiple independent logins on this machine. No school records, existing school database, Python, trading engine, orders or market data storage. Use separate browser profiles for simultaneous logins. The development setup is loopback-only. Do not expose it through a tunnel or public IP.
+This is a separate, single-user, loopback-only Windows project. It records a live Kite feed and simulates option purchases. There is no real order submission, live order switch, user-management service or Node runtime. Do not expose this app on a network or use it on a shared machine.
 
-## Updating an existing installation
+## First start
 
-Extract into a separate folder and copy your private backend/.env to the new backend folder. Keep the original vault key to decrypt existing broker records. For development set WEB_ORIGIN=http://127.0.0.1:5173. Start PostgreSQL and Redis and stop the previous app before running these from the new project root.
+1. Keep your previous directory and training store intact. Extract this entire ZIP to a short new path, for example C:\ankit\avx-v2. Open the extracted aurevionix folder containing Start.cmd.
+2. Install 64-bit Python 3.12 with the Windows py launcher, Rust stable via rustup, and Visual Studio Build Tools with Desktop development with C++ and the Windows SDK. Use a current stable Rust toolchain. Allow space for dependencies and market recordings. Keep Windows time synchronized.
+3. In the Kite Connect developer console set the redirect URL to http://127.0.0.1:5173/ including the trailing slash. The prior app may require its old redirect URL if you switch back. Use an app with live quotes, historical data and the relevant exchange segments enabled.
+4. Copy backend\.env.example to backend\.env. Enter KITE_API_KEY and KITE_API_SECRET locally. KITE_USER_ID can restrict the account. The old encrypted broker connection does not migrate. Keep the file private. No access token belongs in it.
+5. Stop the old server to free port 5173. Run this from PowerShell in the new folder.
 
-    pnpm i --frozen-lockfile
-    pnpm run p:gen
-    pnpm run p:status
-
-If the initial migration is pending run pnpm run p:deploy. For an empty database set the local Super Admin credentials in backend/src/seeder/index.ts and run pnpm run p:seed. Clear the password afterward. Existing accounts keep their passwords and can skip seeding.
-
-    pnpm run build
-    pnpm run dev
-
-Open http://127.0.0.1:5173. The API listens on 127.0.0.1:8000.
-
-## Request flow
-
-- backend/src/routes/index.ts registers feature routers, the callback, API fallback and frontend hosting.
-- routes/<feature>/<feature>.route.ts declares each endpoint. Protected routes run verifyToken, applicable role permissions, Joi validation and the controller in order.
-- middlewares/auth.middleware.ts shares access, refresh and callback verification. An active admin role grants Super Admin rights. User and role writes retain the admin-only guard. Personal actions rely on the authenticated user and scoped queries.
-- utils/permissions.utils.ts resolves AVX feature permissions against existing database codes. No school or branch associations are used.
-- controllers/base.ts returns the existing response format and records successful audited operations. The service and repository files handle business rules and persistence.
-- utils/passwordHash.utils.ts uses native bcrypt with cost 10. Seed, create, reset and change hash passwords. Login and current-password checks use compare.
-
-## First installation in Windows PowerShell
-
-Extract into a new directory such as C:\ankit\Aurevionix-Core. Keep your prior projects separate. Open PowerShell in the folder containing Setup.ps1. Use Node.js 22, Docker Desktop with your existing PostgreSQL 17 container and a running Redis service. The account that runs migrations must own the database or have permission to create objects.
-
-    node --version
-    npm.cmd install -g pnpm@10.33.4
-    docker start postgresql
-    docker exec postgresql psql -U postgres -d postgres -tAc "SELECT datname FROM pg_database WHERE datname='aurevionix_core'"
-    Test-NetConnection 127.0.0.1 -Port 6379
-
-If the database query returns no name, create the new database once.
-
-    docker exec postgresql createdb -U postgres aurevionix_core
-
-If it exists, use it only if empty or already initialized by this build. Back up before migrating an existing installation. No TimescaleDB extension is required for these account tables.
-
-For a new database, first set SUPER_ADMIN.username and SUPER_ADMIN.password in backend/src/seeder/index.ts. Leave the password blank for an existing initialized database.
-
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Setup.ps1
     .\Start.cmd
 
-Provide the database login (postgres in the user's existing container), database password, host port (usually 5432), then Redis URL (blank uses local port 6379). Use a strong unique Super Admin password of at most 72 UTF-8 bytes. After seeding, clear the password in the source and rebuild to remove it from compiled output. Avoid committing credentials.
+The launcher creates ai-engine\.venv, installs packages on the first run, compiles locked Rust dependencies, checks the native library, serves the packaged React UI and opens the browser. The first start needs internet access. Use http://127.0.0.1:5173/ exactly. Keep the terminal open. No separate pnpm, Prisma, Docker or database command is required for local mode.
 
-The setup installs locked dependencies, creates backend/.env if missing, deploys the migration, builds both applications and seeds the first account. Repeat setup after a source update. Existing .env files are preserved. The seed exits when any user already exists. The Prisma 6 package.json configuration deprecation warning concerns a future major version.
+## First session
 
-Open http://127.0.0.1:8000 in the browser. Keep the terminal running. On future days start PostgreSQL and Redis, then run Start.cmd. Ctrl+C exits. Do not run the old Python server or a separate callback checker on 8000.
+- Click Connect Zerodha and complete Kite login. The app exchanges the request token and keeps the access token in memory for this process. Reconnect when your session expires or after restarting.
+- Open Trading and select NIFTY 50 or SENSEX. One underlying streams at a time. The second index provides completed-candle context. Confirm rights only if your agreement permits recording and processing. Start recording only, ideally before the regular open. The start window is 09:00–15:30 IST on regular trading days. Closed-market quotes are insufficient.
+- Wait for the connection, a fresh spot quote, futures depth, both sides of the chain and completed candle context. The historical warm-up fetches the previous 130 calendar days and requires 60 complete shared sessions. Chart context refreshes once each minute. A late or missing candle blocks new entries. Initial warm-up may take several minutes.
+- To simulate, stop recording, wait for Stopped, check capital and costs, enable experimental paper entries and start paper trading. Recording continues during simulation. The default rules are unvalidated and may trade even if an old historical model failed. Leaving paper disabled prevents new entries. One index can have entries per day. The daily cap of 1–3 is a maximum. Zero entries is a valid result.
+- Stop entries allows an open position to finish. Exit at available bid requests a simulated exit and disables new entries. A fresh underlying and adequate displayed bid are required. Do not shut down until flat. The same day's journal restores positions, counts and stops on restart. Restore today's settings before restarting. There is no invented closing fill for an outage. An unresolved prior-day position blocks new paper entries pending offline reconciliation.
+- Check Trade journal for contract, expiry, quantity, entry and exit premium, times, decision evidence, gross and net P&L and exit reason. Times are computer receipt times shown in IST. Daily drawdown uses realized P&L. These simulations do not model queue position, partial fills or real order acknowledgement.
+- Leave the app running after 15:35 IST for recording review and optional 15:50 historical retraining. Open Daily learning. Switch approved filters or restore the rule baseline only with the feed stopped outside market hours. The historical Candle AI activation and the live paper filter are separate.
 
-## Data protection
+## Historical research
 
-Keep backend/.env out of Git, support tickets and shared drives. Restrict it to your Windows user. Maintain a protected separate backup of VAULT_KEY and your database. A lost encryption key requires re-entering broker credentials. Never use a public Redis server. Use a separate Redis instance or database for this application. Redis stores role grants by version and short-lived login state. PostgreSQL checks active sessions and membership on each protected request. The application can read permissions from PostgreSQL during Redis outages. Starting or finishing Kite login requires Redis.
+Open Candle AI, select one index and dates with at least 100 shared complete sessions, confirm rights and select Train AI. A full minute history may take considerable time and memory. Check Progress and then Candle AI → Learning history & versions → Inspect. Repeat separately for the other index. A directory of newly fitted models is not included. Older jobs are not imported automatically. The optional reference selector uses a completed single-index model's primary five-minute forecasts as a directional feature. It does not approve the model. Choose Candle and rule context to collect without a fitted model.
 
-Sessions last eight hours with 15-minute access cookies and rotating refresh tokens. Both cookies are HTTP-only, SameSite Lax for local HTTP. Session limits apply on the next sign-in and revoke oldest excess sessions. Editing a user revokes that user's sessions. Roles apply to the selected role only. Super Admin user and role management are owner-only. Grant Session Admin carefully because it expands session visibility and, with Sessions Revoke, revocation across users. Only grant Broker Overview to those who may view masked cross-user metadata. Never share database access with ordinary users.
+The 61 TA-Lib detectors run over closed 1, 3, 5, 10, 15, 30, 60 minute and daily bars. The 494-entry catalogue includes unsupported and data-dependent concepts. See Strategy coverage for the actual evaluated subset. During streaming, deterministic five-minute strategy votes and multi-frame pattern balances are research features. They are not 494 independently validated live strategies. See MASTER_AI.md and DAILY-EVIDENCE.md for research definitions. Optional external history is user-supplied. There is no automatic sentiment, news, breadth or historical expired-options feed.
 
-## Connect brokers
+## Entry and exit rules
 
-Under Brokers select Add broker, save and then Connect. Saving is not a successful check. Last result is the latest recorded probe. Check connection runs another actual HTTP request and records the time and latency. It never places an order. The results do not establish permissions for historical data, live streaming or automated trading.
+Rust subscribes to the selected index, nearest dated future and nearest listed expiry's CE and PE contracts using the daily instrument file. It parses full WebSocket frames into RAM. The scanner requires recent quotes, positive volume and OI, three valid strikes per side within 1.2% of spot, a positive volume increment, at least one lot of displayed liquidity on each side and a spread no wider than 1.2% of ask. Ranking uses spread, distance from spot, displayed imbalance and volume. OI concentrations above and below the index are tentative resistance and support. Depth and last traded price give a pressure proxy. Neither OI nor volume identifies actual buyer intent. IV, delta, gamma, theta and vega are diagnostic zero-rate Black approximations using same-strike parity and midpoint premiums. They can be missing or inaccurate.
 
-* Zerodha. Register http://127.0.0.1:8000/api/zerodha/callback exactly. Enter your client ID, API key and API secret. Connect opens Kite in the current browser. Finish the official login in the same browser profile within five minutes. State is single-use and bound to your application session and connection revision. The backend exchanges the request token and matches the account against the ID you entered. A successful profile request verifies identity. Reconnect when the session expires or is revoked. Never share the URL after login.
-* Upstox. Supply an Analytics Token. Verification requests one NIFTY 50 quote and discards the price. The check confirms market quote access only. It cannot establish account ownership.
-* Dhan. Enter the client ID and an existing Dhan access token. The adapter checks the profile ID.
-* Angel One. Supply an existing SmartAPI JWT (without Bearer prefix), API key, client ID and correct device network fields. Profile verification only.
-* Kotak Neo. Supply the API access token for scrip master access. The connector is limited to the CIS base URL and the supported file list response shape. No automated MPIN or TOTP login. Other assigned hosts may fail verification.
+Entries require aligned recent movement of at least three index points over the rolling 20–30 second window, a directional chain pressure difference above 0.1, supporting futures and option depth, at least ten points of room, trend, momentum and candle/rule checks. A selected reference can veto a conflicting direction. Approved filters additionally require a score of 0.70. The desk waits five minutes after opening and after exits, blocks entries in the final 20 minutes and holds one position at a time.
 
-Only Zerodha implements interactive sign-in. Other adapters use provider-issued credentials and may need adjustment to your account's current API version, host or permissions. No broker was tested with a real customer account. Do not use another person's credentials. Confirm broker authorization and permitted uses before deploying to others.
+Premium allocation caps the simulated spend as a fraction of capital. Quantity is rounded down to whole lots and limited by cash and visible liquidity. Entry uses ask plus one tick, exit uses bid minus one tick. Net P&L subtracts configurable fixed and basis-point charges per side. Defaults are illustrative estimates. Set them for your account. Daily loss stop is a trigger, not a guaranteed loss bound. The trade exits on a ten-point adverse index move, timeout at ten minutes before trailing starts, daily loss trigger or session exit from 15:20. After a ten-point favorable move, the stop follows five points behind the best index price for either direction. Index points do not equal option profit.
 
-Disconnect removes the local Kite access token but retains the encrypted application key and secret. For other providers it removes the stored token credentials. Edit to replace credentials. Delete removes the connection and its local history. These actions do not revoke authorization at the broker. Revoke there separately when required.
+## Recording and evaluation
 
-## Development
+The Rust stream writes received binary messages and local millisecond timestamps asynchronously. This is what Kite delivered for subscribed instruments. It cannot recover intervening exchange events, disconnected periods or the full exchange book. Feed age includes timestamp granularity and clock skew. Local p99 measures parsing and processing per received frame over the latest reporting interval. Neither this metric nor a benchmark guarantees sub-millisecond end-to-end latency.
 
-The backend uses the school project's separation of routes, service logic, Prisma repositories, request context and Joi helpers. Relevant AV6 validators are included without the school dependencies. The React UI uses Material UI, Axios and TanStack Query. To run both development processes set WEB_ORIGIN=http://127.0.0.1:5173 in backend/.env and run pnpm run dev. Open that address rather than localhost. Keep the callback at 8000. Restore WEB_ORIGIN=http://127.0.0.1:8000 for Start.cmd.
+Raw recordings and samples live under ai-engine/store/1/stream/{nifty,sensex}/YYYY-MM-DD. After close, Python checks the Parquet packet count and payload hash, saves sampled features and replaces wire.bin with compressed wire.parquet. Raw Parquet and sampled quote logs expire after three subsequent trading sessions during housekeeping. Interrupted files are retained for review. Keep free disk space available. Derived training rows, model versions, entry evidence, limits and ledger.jsonl persist. Back up the store. The calendar uses the joint NSE/BSE holiday library and optional ai-engine/sessions.json date overrides, with null for a closure and [555,930] for a regular session. Special hours are excluded from paper operation.
 
-API prefix /api/v1. The browser sends JSON with X-AVX set to 1 and same-origin cookies. Main modules are auth, user, roles, sessions, history, settings and broker. No test scripts are bundled.
+Recorded candidate labels use the subsequent received index path for five minutes, checking 10, 15 and 20 points before a ten-point stop. Gapped or unfinished windows are excluded. Observations are sampled and can overlap. Open-position periods are not scored for further entries. The separate stream model fits a standardized logistic classifier for the 10-point target and calibrates on five subsequent sessions. At least 40 usable days and sufficient samples are required for research. Before 165 usable sessions the test covers 10 sessions and approval is unavailable. Thereafter a 120-session chronological test requires at least 300 filtered observations, daily coverage, a one-sided block bootstrap lower bound of 70% and improvement over the constant baseline. This evaluates index targets on sampled candidates. It cannot validate options profitability. Rolling tests reuse data. Retain independent future sessions for confirmation. Neither accuracy nor daily trade frequency is guaranteed. No automatic switch to a new model occurs.
 
-Troubleshooting
-* Sign-in rejected after changing ports. Use the exact configured origin and restart the backend.
-* Database unavailable. Verify docker port postgresql 5432 and backend/.env. URL-encode special characters if editing manually.
-* Kite login failed. Check Redis, exact callback, account ID, credentials, access session and clock. Restart Connect instead of refreshing the callback.
-* Address already in use. Stop your old localhost application on port 8000 before starting this one.
+## Storage and development
+
+The local journal is authoritative. Optionally set REDIS_URL for a ten-second status cache and DATABASE_URL for a PostgreSQL mirror. Start those services yourself if configured. On connection the mirror creates avx_v2_events in the public schema if absent. It appends events by symbol, day and sequence. Use a dedicated database for this installation. There is no destructive migration. Redis outages do not block entries. PostgreSQL errors leave the local journal intact. The app is single-user and does not separate multiple broker accounts. Use KITE_USER_ID to pin your account.
+
+The actual stream, selection, sizing, stops and paper fills run in trading-engine/src/bin/stream.rs. Python handles the local HTTP interface, Kite login and history, minute features, optional prior-model inference, persistence and after-close fitting. The default launcher runs ai-engine/local.py. The previous research service and compatibility modules remain for tests. Do not separately start serve.py. No training jobs start during normal market hours. An unfinished historical worker is stopped when the market opens.
+
+After first startup run these checks from the project root with the application stopped.
+
+    cargo test --release --locked --manifest-path trading-engine\Cargo.toml
+    .\ai-engine\.venv\Scripts\python.exe .\ai-engine\check_local.py
+    Set-Location ai-engine
+    .\.venv\Scripts\python.exe -m pytest -q
+
+The tests use synthetic fixtures including a local WebSocket. For UI development only, run pnpm install --frozen-lockfile and pnpm run build inside frontend. Restart the app to use the rebuilt bundle. No live order path is included.

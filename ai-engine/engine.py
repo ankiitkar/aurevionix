@@ -8,9 +8,39 @@ from evaluate import screen, simulate
 
 
 def save(path, obj):
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(obj, allow_nan=False, default=lambda x: x.item()))
-    tmp.replace(path)
+    import tempfile
+    import time
+
+    payload = json.dumps(obj, allow_nan=False, default=lambda x: x.item())
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w",
+            encoding="utf-8",
+            dir=path.parent,
+            prefix=path.name + ".",
+            suffix=".tmp",
+            delete=False,
+        ) as file:
+            from pathlib import Path
+
+            tmp = Path(file.name)
+            file.write(payload)
+
+        for attempt in range(12):
+            try:
+                tmp.replace(path)
+                return
+            except PermissionError:
+                if attempt == 11:
+                    raise
+                time.sleep(min(0.025 * 2**attempt, 0.25))
+    finally:
+        if tmp is not None:
+            try:
+                tmp.unlink(missing_ok=True)
+            except PermissionError:
+                pass
 
 
 def read(path):
@@ -262,7 +292,9 @@ def train(path, cfg, progress):
     for i in range(3):
         (path / f"fold{best.number}-{i}.npy").replace(path / f"val{i}.npy")
     progress(83, "Fitting frozen model")
-    pred = fit(x[: cut - 2], y[: cut - 2], x[cut:], cfg, parameter, path)
+    all_predictions = fit(x[: cut - 2], y[: cut - 2], x, cfg, parameter, path)
+    np.save(path / "replay.npy", all_predictions)
+    pred = all_predictions[cut:]
     check(np.isfinite(pred).all(), "Invalid forecast")
     np.save(path / "reserved.npy", pred)
     spec = dict(
@@ -301,6 +333,7 @@ def train(path, cfg, progress):
 
 
 def run_strategy(path, cfg, progress):
+    request = cfg
     testing = cfg["action"] == "test"
     strategy = path.parent / cfg["strategy"] if testing else path
     if testing:
@@ -326,99 +359,29 @@ def run_strategy(path, cfg, progress):
 
     splits = spec["folds"]
     if testing:
-        s = read(strategy / "strategy.json")["rules"]
-        part = bars(splits[-1], len(df))
-        pred = np.load(model / "reserved.npy")
-        result, trades = simulate(part, pred, s, cfg, True)
-        save(
-            path / "trades.json",
-            [[str(part[0][a]), str(part[0][b]), *v] for a, b, *v in trades],
-        )
-        breakdown = {}
-        from zoneinfo import ZoneInfo
+        from experiments import replay
 
-        for a, b, qty, entry, exit_price, gross, net, reason in trades:
-            when = part[0][a].astimezone(ZoneInfo("Asia/Kolkata"))
-            for key in (f"{when.hour:02d}:00 IST", reason):
-                group = breakdown.setdefault(key, dict(trades=0, net=0, wins=0))
-                group["trades"] += 1
-                group["net"] += float(net)
-                group["wins"] += int(net > 0)
-        result.update(
-            breakdown=breakdown,
-            model=model.name,
-            symbol=spec.get("symbol"),
-            coverage=spec.get("coverage", {}),
-            testStart=str(part[0][0]),
-            testEnd=str(part[0][-1]),
-            strategy=strategy.name,
-        )
-        return result
+        return replay(path, request, strategy, model, spec, df, progress)
     folds = [
         (bars(a, b), np.load(model / f"val{i}.npy"))
         for i, (a, b) in enumerate(zip(splits, splits[1:]))
     ]
 
-    def objective(t):
-        progress(int(95 * t.number / cfg["trials"]), f"Candidate {t.number + 1}")
-        s = {"above": t.suggest_categorical("above", [True, False])}
-        for name in ["entry", "exit"]:
-            s[name] = t.suggest_float(name, -0.3, 0.3)
-        for k, a, b in [
-            ("stop", 0.002, 0.05),
-            ("target", 0.003, 0.1),
-            ("allocation", 0.1, 1.0),
-        ]:
-            s[k] = t.suggest_float(k, a, b)
-        s["hold"] = t.suggest_int("hold", 1, 40)
-        stats = [simulate(part, p, s, cfg) for part, p in folds]
-        score = np.array([v["returnPct"] - v["drawdownPct"] for v in stats])
-        t.set_user_attr("folds", stats)
-        return (
-            float(score.mean() - score.std())
-            if all(v["trades"] for v in stats)
-            else -1e12
-        )
+    from experiments import discover
 
-    study = optuna.create_study(
-        direction="maximize", sampler=optuna.samplers.TPESampler(seed=42)
-    )
-
-    def checkpoint(st, t):
-        save(
-            path / "best.json",
-            dict(score=st.best_value, rules=st.best_params, trial=t.number),
-        )
-
-    study.optimize(objective, n_trials=cfg["trials"], callbacks=[checkpoint])
-    check(
-        study.best_value > -1e12,
-        "No candidate traded in every fold. Review capital and predictions.",
-    )
-    s = study.best_params
-    vector = [
-        screen(
-            part[1],
-            p > s["entry"] if s["above"] else p < s["entry"],
-            2 * (cfg["slip"] + cfg["tax"] + cfg["fees"] + cfg["brokerage"]),
-        )
-        for part, p in folds
-    ]
-    result = dict(
-        version=1,
-        id=path.name,
-        modelId=model.name,
-        rules=s,
-        folds=study.best_trial.user_attrs["folds"],
-        score=study.best_value,
-        oneBarScreen=vector,
-    )
-    save(path / "strategy.json", result)
-    return result
+    return discover(path, cfg, folds, spec, progress)
 
 
 def execute(path, cfg, progress):
     action = cfg["action"]
+    if action == "learn":
+        from candle_jobs import research
+
+        return research(path, cfg, progress)
+    if action in ("agent", "replay"):
+        from agent import fit_agent, replay
+
+        return (fit_agent if action == "agent" else replay)(path, cfg, progress)
     if action == "import":
         return ingest(path, cfg, progress)
     if action == "sentiment":

@@ -13,7 +13,9 @@ def screen(o, signal, bps):
 
 def simulate(bars, pred, s, cfg, detail=False):
     ts, o, h, l, c = bars
-    capital = cash = cfg["capital"]
+    normalized = cfg.get("normalized", False)
+    capital = cash = 1.0 if normalized else cfg["capital"]
+    minimum = None
     qty = 0
     trades = []
     equity = np.empty(len(c))
@@ -28,7 +30,11 @@ def simulate(bars, pred, s, cfg, detail=False):
             and direction * (pred[i - 1] - s["entry"]) > 0
         ):
             entry = o[i] * (1 + slip)
-            qty = int(cash * s["allocation"] / (entry * (1 + fee)))
+            budget = cash if cfg.get("reinvest", True) else min(cash, capital)
+            required = entry * (1 + fee) / s["allocation"]
+            if minimum is None:
+                minimum = float(np.ceil(required * 100) / 100)
+            qty = budget / required if normalized else int(budget / required)
             if qty:
                 start = i
                 cash -= qty * entry * (1 + fee)
@@ -75,12 +81,19 @@ def simulate(bars, pred, s, cfg, detail=False):
     draw = float(np.max(1 - equity / peak) * 100)
     result = dict(
         trades=len(net),
+        firstUnitCapital=minimum,
+        winCount=len(wins),
+        lossCount=len(loss),
+        positive=float(wins.sum()),
+        negative=float(loss.sum()),
         net=float(cash - capital),
         returnPct=float(100 * (cash / capital - 1)),
         drawdownPct=draw,
     )
     if not detail:
         return result
+    for k in ("winCount", "lossCount", "positive", "negative"):
+        result.pop(k)
     daily = (
         pl.DataFrame({"ts": ts, "value": equity})
         .with_columns(pl.col("ts").dt.convert_time_zone("Asia/Kolkata").dt.date())
@@ -104,6 +117,11 @@ def simulate(bars, pred, s, cfg, detail=False):
         return out
 
     result.update(
+        capital=capital,
+        endingCapital=float(cash),
+        charges=float(sum(t[5] - t[6] for t in trades)),
+        grossProfit=float(sum(max(t[5], 0) for t in trades)),
+        grossLoss=float(sum(min(t[5], 0) for t in trades)),
         wins=len(wins),
         losses=len(loss),
         flat=int((net == 0).sum()),
@@ -112,7 +130,7 @@ def simulate(bars, pred, s, cfg, detail=False):
         gross=float(sum(t[5] for t in trades)),
         profitFactor=ratio(wins.sum(), loss.sum()),
         avgProfit=float(wins.mean()) if wins.size else None,
-        avgLoss=float(loss.mean()) if loss.size else None,
+        avgLoss=-float(loss.mean()) if loss.size else None,
         rewardPerRisk=ratio(wins.mean(), loss.mean())
         if wins.size and loss.size
         else None,

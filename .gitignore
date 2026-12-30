@@ -1,32 +1,134 @@
-
-# Node.js
-node_modules/
-dist/
-
-# Environment variables
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+credentials.json
+access_token.json
+tokens.json
 
-# Logs
-*.log
+# Node.js
+node_modules/
+.pnpm-store/
+.npm/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Frontend build
+dist/
+build/
+.vite/
+.cache/
+coverage/
+*.tsbuildinfo
+.eslintcache
+
+# Rust
+target/
+**/*.rs.bk
+*.pdb
 
 # Python
+__pycache__/
+*.py[cod]
+*$py.class
 .venv/
 venv/
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
+env/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.coverage
+.coverage.*
+htmlcov/
 *.egg-info/
+.eggs/
+*.whl
 
-# AI research storage
+# AI models and training data
 ai-engine/store/
-ai-engine/mlruns/
-ai-engine/mlartifacts/
-
-# Generated datasets
+ai-engine/models/
+ai-engine/datasets/
+ai-engine/checkpoints/
+ai-engine/artifacts/
+ai-engine/training_data/
+ai-engine/historical_data/
 *.parquet
-*.duckdb
-*.duckdb.wal
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Trading data
+recordings/
+market_data/
+raw_data/
+processed_data/
+trade_journals/
+journals/
+backtests/
+reports/
+exports/
+
+# Database and Redis
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.rdb
+*.aof
+postgres_data/
+redis_data/
+pgdata/
+appendonlydir/
+
+# Runtime and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+*.pid
+*.lock.tmp
+*.bak
+*.swp
+*.swo
+*.old
+tmp/
+temp/
+runtime/
+.run/
+
+# Docker local configuration
+docker-compose.override.yml
+
+# IDE and editors
+.vscode/
+.idea/
+.history/
+*.iml
+*.code-workspace
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Local archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar

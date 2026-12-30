@@ -1,0 +1,1978 @@
+{
+  "1.1": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Hammer Reversal"
+  },
+  "1.2": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Hammer + Support Reversal"
+  },
+  "1.3": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Inverted Hammer Reversal"
+  },
+  "1.4": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Hanging Man Reversal"
+  },
+  "1.5": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Shooting Star Reversal"
+  },
+  "1.6": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Shooting Star + Resistance"
+  },
+  "1.7": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bullish Engulfing"
+  },
+  "1.8": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bearish Engulfing"
+  },
+  "1.9": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Morning Star Reversal"
+  },
+  "1.10": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Evening Star Reversal"
+  },
+  "1.11": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Doji Reversal"
+  },
+  "1.12": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Dragonfly Doji Reversal"
+  },
+  "1.13": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Gravestone Doji Reversal"
+  },
+  "1.14": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Three White Soldiers"
+  },
+  "1.15": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Three Black Crows"
+  },
+  "1.16": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bullish Harami"
+  },
+  "1.17": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bearish Harami"
+  },
+  "1.18": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Piercing Line Reversal"
+  },
+  "1.19": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Dark Cloud Cover"
+  },
+  "1.20": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Marubozu Momentum"
+  },
+  "1.21": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Tweezer Top"
+  },
+  "1.22": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Tweezer Bottom"
+  },
+  "1.23": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Inside Bar Breakout"
+  },
+  "1.24": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Outside Bar Reversal"
+  },
+  "1.25": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bullish Pin Bar"
+  },
+  "1.26": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Bearish Pin Bar"
+  },
+  "1.27": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Rising Three Methods"
+  },
+  "1.28": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Falling Three Methods"
+  },
+  "1.29": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Abandoned Baby Reversal"
+  },
+  "1.30": {
+    "category": "Candlestick-Based Strategies",
+    "name": "Candlestick Multi-Pattern Confirmation"
+  },
+  "2.1": {
+    "category": "Moving Average Strategies",
+    "name": "EMA 5/13 Crossover"
+  },
+  "2.2": {
+    "category": "Moving Average Strategies",
+    "name": "EMA 9/21 Crossover"
+  },
+  "2.3": {
+    "category": "Moving Average Strategies",
+    "name": "EMA 12/26 Crossover"
+  },
+  "2.4": {
+    "category": "Moving Average Strategies",
+    "name": "EMA 20/50 Crossover"
+  },
+  "2.5": {
+    "category": "Moving Average Strategies",
+    "name": "EMA 50/200 Crossover"
+  },
+  "2.6": {
+    "category": "Moving Average Strategies",
+    "name": "SMA Crossover"
+  },
+  "2.7": {
+    "category": "Moving Average Strategies",
+    "name": "Triple Moving Average Crossover"
+  },
+  "2.8": {
+    "category": "Moving Average Strategies",
+    "name": "Moving Average Ribbon"
+  },
+  "2.9": {
+    "category": "Moving Average Strategies",
+    "name": "Moving Average Pullback"
+  },
+  "2.10": {
+    "category": "Moving Average Strategies",
+    "name": "Moving Average Rejection"
+  },
+  "2.11": {
+    "category": "Moving Average Strategies",
+    "name": "Moving Average Slope"
+  },
+  "2.12": {
+    "category": "Moving Average Strategies",
+    "name": "Moving Average Mean Reversion"
+  },
+  "2.13": {
+    "category": "Moving Average Strategies",
+    "name": "Golden Cross"
+  },
+  "2.14": {
+    "category": "Moving Average Strategies",
+    "name": "Death Cross"
+  },
+  "2.15": {
+    "category": "Moving Average Strategies",
+    "name": "Hull Moving Average"
+  },
+  "2.16": {
+    "category": "Moving Average Strategies",
+    "name": "Kaufman Adaptive Moving Average"
+  },
+  "2.17": {
+    "category": "Moving Average Strategies",
+    "name": "Double Exponential Moving Average"
+  },
+  "2.18": {
+    "category": "Moving Average Strategies",
+    "name": "Triple Exponential Moving Average"
+  },
+  "2.19": {
+    "category": "Moving Average Strategies",
+    "name": "Zero-Lag EMA"
+  },
+  "2.20": {
+    "category": "Moving Average Strategies",
+    "name": "Weighted Moving Average"
+  },
+  "3.1": {
+    "category": "Momentum Strategies",
+    "name": "RSI Overbought/Oversold"
+  },
+  "3.2": {
+    "category": "Momentum Strategies",
+    "name": "RSI Divergence"
+  },
+  "3.3": {
+    "category": "Momentum Strategies",
+    "name": "RSI Range Shift"
+  },
+  "3.4": {
+    "category": "Momentum Strategies",
+    "name": "RSI Failure Swing"
+  },
+  "3.5": {
+    "category": "Momentum Strategies",
+    "name": "MACD Crossover"
+  },
+  "3.6": {
+    "category": "Momentum Strategies",
+    "name": "MACD Histogram"
+  },
+  "3.7": {
+    "category": "Momentum Strategies",
+    "name": "MACD Divergence"
+  },
+  "3.8": {
+    "category": "Momentum Strategies",
+    "name": "MACD Zero-Line Crossover"
+  },
+  "3.9": {
+    "category": "Momentum Strategies",
+    "name": "Stochastic Oscillator"
+  },
+  "3.10": {
+    "category": "Momentum Strategies",
+    "name": "Stochastic RSI"
+  },
+  "3.11": {
+    "category": "Momentum Strategies",
+    "name": "Rate of Change"
+  },
+  "3.12": {
+    "category": "Momentum Strategies",
+    "name": "Commodity Channel Index"
+  },
+  "3.13": {
+    "category": "Momentum Strategies",
+    "name": "Williams %R"
+  },
+  "3.14": {
+    "category": "Momentum Strategies",
+    "name": "True Strength Index"
+  },
+  "3.15": {
+    "category": "Momentum Strategies",
+    "name": "Relative Strength Momentum"
+  },
+  "3.16": {
+    "category": "Momentum Strategies",
+    "name": "Momentum Breakout"
+  },
+  "3.17": {
+    "category": "Momentum Strategies",
+    "name": "Momentum Exhaustion"
+  },
+  "3.18": {
+    "category": "Momentum Strategies",
+    "name": "Momentum Continuation"
+  },
+  "3.19": {
+    "category": "Momentum Strategies",
+    "name": "Ultimate Oscillator"
+  },
+  "3.20": {
+    "category": "Momentum Strategies",
+    "name": "Chande Momentum Oscillator"
+  },
+  "4.1": {
+    "category": "Trend-Following Strategies",
+    "name": "Supertrend"
+  },
+  "4.2": {
+    "category": "Trend-Following Strategies",
+    "name": "Double Supertrend"
+  },
+  "4.3": {
+    "category": "Trend-Following Strategies",
+    "name": "ADX Trend Strength"
+  },
+  "4.4": {
+    "category": "Trend-Following Strategies",
+    "name": "DMI Directional Crossover"
+  },
+  "4.5": {
+    "category": "Trend-Following Strategies",
+    "name": "Parabolic SAR"
+  },
+  "4.6": {
+    "category": "Trend-Following Strategies",
+    "name": "Ichimoku Cloud"
+  },
+  "4.7": {
+    "category": "Trend-Following Strategies",
+    "name": "Aroon Indicator"
+  },
+  "4.8": {
+    "category": "Trend-Following Strategies",
+    "name": "Donchian Channel"
+  },
+  "4.9": {
+    "category": "Trend-Following Strategies",
+    "name": "Keltner Channel"
+  },
+  "4.10": {
+    "category": "Trend-Following Strategies",
+    "name": "Turtle Trading"
+  },
+  "4.11": {
+    "category": "Trend-Following Strategies",
+    "name": "Trendline Breakout"
+  },
+  "4.12": {
+    "category": "Trend-Following Strategies",
+    "name": "Trendline Rejection"
+  },
+  "4.13": {
+    "category": "Trend-Following Strategies",
+    "name": "Higher High–Higher Low"
+  },
+  "4.14": {
+    "category": "Trend-Following Strategies",
+    "name": "Lower High–Lower Low"
+  },
+  "4.15": {
+    "category": "Trend-Following Strategies",
+    "name": "Multi-Timeframe Trend Alignment"
+  },
+  "4.16": {
+    "category": "Trend-Following Strategies",
+    "name": "Trend Pullback"
+  },
+  "4.17": {
+    "category": "Trend-Following Strategies",
+    "name": "Trend Continuation"
+  },
+  "4.18": {
+    "category": "Trend-Following Strategies",
+    "name": "Trend Exhaustion"
+  },
+  "4.19": {
+    "category": "Trend-Following Strategies",
+    "name": "Adaptive Trend Following"
+  },
+  "4.20": {
+    "category": "Trend-Following Strategies",
+    "name": "Chandelier Exit"
+  },
+  "5.1": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Opening Range Breakout"
+  },
+  "5.2": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "First 5-Minute Range Breakout"
+  },
+  "5.3": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "First 15-Minute Range Breakout"
+  },
+  "5.4": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "First 30-Minute Range Breakout"
+  },
+  "5.5": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "First 60-Minute Range Breakout"
+  },
+  "5.6": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Previous Day High Breakout"
+  },
+  "5.7": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Previous Day Low Breakdown"
+  },
+  "5.8": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Previous Week High Breakout"
+  },
+  "5.9": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Previous Week Low Breakdown"
+  },
+  "5.10": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Range Breakout"
+  },
+  "5.11": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Range Breakdown"
+  },
+  "5.12": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Channel Breakout"
+  },
+  "5.13": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Breakout and Retest"
+  },
+  "5.14": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Breakdown and Retest"
+  },
+  "5.15": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "False Breakout Reversal"
+  },
+  "5.16": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Failed Breakdown Reversal"
+  },
+  "5.17": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Volatility Breakout"
+  },
+  "5.18": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Consolidation Breakout"
+  },
+  "5.19": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Darvas Box Breakout"
+  },
+  "5.20": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Narrow Range 4"
+  },
+  "5.21": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Narrow Range 7"
+  },
+  "5.22": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "ATR Breakout"
+  },
+  "5.23": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Donchian Breakout"
+  },
+  "5.24": {
+    "category": "Breakout and Breakdown Strategies",
+    "name": "Momentum Breakout Confirmation"
+  },
+  "6.1": {
+    "category": "Mean Reversion Strategies",
+    "name": "Bollinger Band Reversal"
+  },
+  "6.2": {
+    "category": "Mean Reversion Strategies",
+    "name": "Bollinger Band Mean Reversion"
+  },
+  "6.3": {
+    "category": "Mean Reversion Strategies",
+    "name": "RSI Mean Reversion"
+  },
+  "6.4": {
+    "category": "Mean Reversion Strategies",
+    "name": "Moving Average Mean Reversion"
+  },
+  "6.5": {
+    "category": "Mean Reversion Strategies",
+    "name": "VWAP Mean Reversion"
+  },
+  "6.6": {
+    "category": "Mean Reversion Strategies",
+    "name": "Z-Score Mean Reversion"
+  },
+  "6.7": {
+    "category": "Mean Reversion Strategies",
+    "name": "Statistical Mean Reversion"
+  },
+  "6.8": {
+    "category": "Mean Reversion Strategies",
+    "name": "Gap Filling"
+  },
+  "6.9": {
+    "category": "Mean Reversion Strategies",
+    "name": "Support Reversal"
+  },
+  "6.10": {
+    "category": "Mean Reversion Strategies",
+    "name": "Resistance Reversal"
+  },
+  "6.11": {
+    "category": "Mean Reversion Strategies",
+    "name": "Range High Rejection"
+  },
+  "6.12": {
+    "category": "Mean Reversion Strategies",
+    "name": "Range Low Rejection"
+  },
+  "6.13": {
+    "category": "Mean Reversion Strategies",
+    "name": "Keltner Channel Reversal"
+  },
+  "6.14": {
+    "category": "Mean Reversion Strategies",
+    "name": "Extreme Return Reversal"
+  },
+  "6.15": {
+    "category": "Mean Reversion Strategies",
+    "name": "Standard Deviation Reversal"
+  },
+  "6.16": {
+    "category": "Mean Reversion Strategies",
+    "name": "Stochastic Reversal"
+  },
+  "6.17": {
+    "category": "Mean Reversion Strategies",
+    "name": "Overextension Reversal"
+  },
+  "6.18": {
+    "category": "Mean Reversion Strategies",
+    "name": "Intraday Mean Reversion"
+  },
+  "7.1": {
+    "category": "Volatility Strategies",
+    "name": "Bollinger Band Squeeze"
+  },
+  "7.2": {
+    "category": "Volatility Strategies",
+    "name": "Bollinger Band Expansion"
+  },
+  "7.3": {
+    "category": "Volatility Strategies",
+    "name": "Keltner Channel Squeeze"
+  },
+  "7.4": {
+    "category": "Volatility Strategies",
+    "name": "TTM Squeeze"
+  },
+  "7.5": {
+    "category": "Volatility Strategies",
+    "name": "ATR Volatility Expansion"
+  },
+  "7.6": {
+    "category": "Volatility Strategies",
+    "name": "ATR Volatility Contraction"
+  },
+  "7.7": {
+    "category": "Volatility Strategies",
+    "name": "Historical Volatility Analysis"
+  },
+  "7.8": {
+    "category": "Volatility Strategies",
+    "name": "Realized Volatility Analysis"
+  },
+  "7.9": {
+    "category": "Volatility Strategies",
+    "name": "Volatility Regime Switching"
+  },
+  "7.10": {
+    "category": "Volatility Strategies",
+    "name": "Volatility Breakout"
+  },
+  "7.11": {
+    "category": "Volatility Strategies",
+    "name": "Volatility Mean Reversion"
+  },
+  "7.12": {
+    "category": "Volatility Strategies",
+    "name": "Volatility Momentum"
+  },
+  "7.13": {
+    "category": "Volatility Strategies",
+    "name": "Range Expansion"
+  },
+  "7.14": {
+    "category": "Volatility Strategies",
+    "name": "Range Contraction"
+  },
+  "7.15": {
+    "category": "Volatility Strategies",
+    "name": "GARCH Volatility Modeling"
+  },
+  "7.16": {
+    "category": "Volatility Strategies",
+    "name": "Parkinson Volatility Estimator"
+  },
+  "7.17": {
+    "category": "Volatility Strategies",
+    "name": "Garman-Klass Volatility Estimator"
+  },
+  "7.18": {
+    "category": "Volatility Strategies",
+    "name": "Yang-Zhang Volatility Estimator"
+  },
+  "7.19": {
+    "category": "Volatility Strategies",
+    "name": "India VIX Analysis"
+  },
+  "7.20": {
+    "category": "Volatility Strategies",
+    "name": "Volatility-Adjusted Position Sizing"
+  },
+  "8.1": {
+    "category": "Price Action Strategies",
+    "name": "Support and Resistance"
+  },
+  "8.2": {
+    "category": "Price Action Strategies",
+    "name": "Dynamic Support and Resistance"
+  },
+  "8.3": {
+    "category": "Price Action Strategies",
+    "name": "Supply and Demand Zones"
+  },
+  "8.4": {
+    "category": "Price Action Strategies",
+    "name": "Break of Structure"
+  },
+  "8.5": {
+    "category": "Price Action Strategies",
+    "name": "Change of Character"
+  },
+  "8.6": {
+    "category": "Price Action Strategies",
+    "name": "Market Structure Shift"
+  },
+  "8.7": {
+    "category": "Price Action Strategies",
+    "name": "Liquidity Sweep"
+  },
+  "8.8": {
+    "category": "Price Action Strategies",
+    "name": "Liquidity Grab"
+  },
+  "8.9": {
+    "category": "Price Action Strategies",
+    "name": "Stop-Run Reversal"
+  },
+  "8.10": {
+    "category": "Price Action Strategies",
+    "name": "Fair Value Gap"
+  },
+  "8.11": {
+    "category": "Price Action Strategies",
+    "name": "Order Block"
+  },
+  "8.12": {
+    "category": "Price Action Strategies",
+    "name": "Breaker Block"
+  },
+  "8.13": {
+    "category": "Price Action Strategies",
+    "name": "Mitigation Block"
+  },
+  "8.14": {
+    "category": "Price Action Strategies",
+    "name": "Smart Money Concepts"
+  },
+  "8.15": {
+    "category": "Price Action Strategies",
+    "name": "Equal Highs Reversal"
+  },
+  "8.16": {
+    "category": "Price Action Strategies",
+    "name": "Equal Lows Reversal"
+  },
+  "8.17": {
+    "category": "Price Action Strategies",
+    "name": "Swing High Breakout"
+  },
+  "8.18": {
+    "category": "Price Action Strategies",
+    "name": "Swing Low Breakdown"
+  },
+  "8.19": {
+    "category": "Price Action Strategies",
+    "name": "Failed Swing"
+  },
+  "8.20": {
+    "category": "Price Action Strategies",
+    "name": "Market Structure Retest"
+  },
+  "8.21": {
+    "category": "Price Action Strategies",
+    "name": "Premium and Discount Zones"
+  },
+  "8.22": {
+    "category": "Price Action Strategies",
+    "name": "Price Imbalance"
+  },
+  "8.23": {
+    "category": "Price Action Strategies",
+    "name": "Momentum Exhaustion"
+  },
+  "8.24": {
+    "category": "Price Action Strategies",
+    "name": "Trend Exhaustion"
+  },
+  "8.25": {
+    "category": "Price Action Strategies",
+    "name": "Accumulation and Distribution Analysis"
+  },
+  "8.26": {
+    "category": "Price Action Strategies",
+    "name": "Wyckoff Method"
+  },
+  "8.27": {
+    "category": "Price Action Strategies",
+    "name": "Price Rejection"
+  },
+  "8.28": {
+    "category": "Price Action Strategies",
+    "name": "Pullback Continuation"
+  },
+  "9.1": {
+    "category": "Chart Pattern Strategies",
+    "name": "Double Top"
+  },
+  "9.2": {
+    "category": "Chart Pattern Strategies",
+    "name": "Double Bottom"
+  },
+  "9.3": {
+    "category": "Chart Pattern Strategies",
+    "name": "Triple Top"
+  },
+  "9.4": {
+    "category": "Chart Pattern Strategies",
+    "name": "Triple Bottom"
+  },
+  "9.5": {
+    "category": "Chart Pattern Strategies",
+    "name": "Head and Shoulders"
+  },
+  "9.6": {
+    "category": "Chart Pattern Strategies",
+    "name": "Inverse Head and Shoulders"
+  },
+  "9.7": {
+    "category": "Chart Pattern Strategies",
+    "name": "Ascending Triangle"
+  },
+  "9.8": {
+    "category": "Chart Pattern Strategies",
+    "name": "Descending Triangle"
+  },
+  "9.9": {
+    "category": "Chart Pattern Strategies",
+    "name": "Symmetrical Triangle"
+  },
+  "9.10": {
+    "category": "Chart Pattern Strategies",
+    "name": "Bull Flag"
+  },
+  "9.11": {
+    "category": "Chart Pattern Strategies",
+    "name": "Bear Flag"
+  },
+  "9.12": {
+    "category": "Chart Pattern Strategies",
+    "name": "Bull Pennant"
+  },
+  "9.13": {
+    "category": "Chart Pattern Strategies",
+    "name": "Bear Pennant"
+  },
+  "9.14": {
+    "category": "Chart Pattern Strategies",
+    "name": "Rising Wedge"
+  },
+  "9.15": {
+    "category": "Chart Pattern Strategies",
+    "name": "Falling Wedge"
+  },
+  "9.16": {
+    "category": "Chart Pattern Strategies",
+    "name": "Cup and Handle"
+  },
+  "9.17": {
+    "category": "Chart Pattern Strategies",
+    "name": "Inverse Cup and Handle"
+  },
+  "9.18": {
+    "category": "Chart Pattern Strategies",
+    "name": "Rectangle Consolidation"
+  },
+  "9.19": {
+    "category": "Chart Pattern Strategies",
+    "name": "Rounding Bottom"
+  },
+  "9.20": {
+    "category": "Chart Pattern Strategies",
+    "name": "Rounding Top"
+  },
+  "9.21": {
+    "category": "Chart Pattern Strategies",
+    "name": "Broadening Formation"
+  },
+  "9.22": {
+    "category": "Chart Pattern Strategies",
+    "name": "Diamond Top"
+  },
+  "9.23": {
+    "category": "Chart Pattern Strategies",
+    "name": "Diamond Bottom"
+  },
+  "9.24": {
+    "category": "Chart Pattern Strategies",
+    "name": "Harmonic Gartley Pattern"
+  },
+  "9.25": {
+    "category": "Chart Pattern Strategies",
+    "name": "Harmonic Butterfly Pattern"
+  },
+  "9.26": {
+    "category": "Chart Pattern Strategies",
+    "name": "Harmonic Bat Pattern"
+  },
+  "9.27": {
+    "category": "Chart Pattern Strategies",
+    "name": "Harmonic Crab Pattern"
+  },
+  "9.28": {
+    "category": "Chart Pattern Strategies",
+    "name": "AB=CD Pattern"
+  },
+  "9.29": {
+    "category": "Chart Pattern Strategies",
+    "name": "Wolfe Wave"
+  },
+  "9.30": {
+    "category": "Chart Pattern Strategies",
+    "name": "Elliott Wave Analysis"
+  },
+  "10.1": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Retracement"
+  },
+  "10.2": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Extension"
+  },
+  "10.3": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Projection"
+  },
+  "10.4": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Confluence"
+  },
+  "10.5": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Traditional Pivot Points"
+  },
+  "10.6": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Pivot Points"
+  },
+  "10.7": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Camarilla Pivot Points"
+  },
+  "10.8": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Woodie Pivot Points"
+  },
+  "10.9": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "DeMark Pivot Points"
+  },
+  "10.10": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Central Pivot Range"
+  },
+  "10.11": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Narrow CPR Breakout"
+  },
+  "10.12": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Wide CPR Reversal"
+  },
+  "10.13": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Previous Session Pivot Rejection"
+  },
+  "10.14": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Pivot Support and Resistance"
+  },
+  "10.15": {
+    "category": "Fibonacci and Pivot Strategies",
+    "name": "Fibonacci Pullback Continuation"
+  },
+  "11.1": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Statistical Arbitrage"
+  },
+  "11.2": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Pairs Trading"
+  },
+  "11.3": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Cointegration Analysis"
+  },
+  "11.4": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Correlation Trading"
+  },
+  "11.5": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Spread Mean Reversion"
+  },
+  "11.6": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Z-Score Analysis"
+  },
+  "11.7": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Linear Regression"
+  },
+  "11.8": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Polynomial Regression"
+  },
+  "11.9": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Logistic Regression Classification"
+  },
+  "11.10": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Rolling Regression"
+  },
+  "11.11": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Kalman Filter"
+  },
+  "11.12": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Autocorrelation Analysis"
+  },
+  "11.13": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Cross-Correlation Analysis"
+  },
+  "11.14": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Momentum Factor"
+  },
+  "11.15": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Mean Reversion Factor"
+  },
+  "11.16": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Volatility Factor"
+  },
+  "11.17": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Hurst Exponent Analysis"
+  },
+  "11.18": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Ornstein-Uhlenbeck Process"
+  },
+  "11.19": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "ARIMA Forecasting"
+  },
+  "11.20": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "SARIMA Forecasting"
+  },
+  "11.21": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "GARCH Forecasting"
+  },
+  "11.22": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "EGARCH Forecasting"
+  },
+  "11.23": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Hidden Markov Model"
+  },
+  "11.24": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Bayesian Forecasting"
+  },
+  "11.25": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Quantile Regression"
+  },
+  "11.26": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Principal Component Analysis"
+  },
+  "11.27": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Statistical Regime Detection"
+  },
+  "11.28": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Lead-Lag Analysis"
+  },
+  "11.29": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Change Point Detection"
+  },
+  "11.30": {
+    "category": "Statistical and Quantitative Strategies",
+    "name": "Anomaly Detection"
+  },
+  "12.1": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Linear Regression"
+  },
+  "12.2": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Logistic Regression"
+  },
+  "12.3": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Decision Tree"
+  },
+  "12.4": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Random Forest"
+  },
+  "12.5": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Extra Trees"
+  },
+  "12.6": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Gradient Boosting"
+  },
+  "12.7": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "XGBoost"
+  },
+  "12.8": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "LightGBM"
+  },
+  "12.9": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "CatBoost"
+  },
+  "12.10": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Support Vector Machine"
+  },
+  "12.11": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "K-Nearest Neighbors"
+  },
+  "12.12": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Multilayer Perceptron"
+  },
+  "12.13": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Artificial Neural Network"
+  },
+  "12.14": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Recurrent Neural Network"
+  },
+  "12.15": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "LSTM"
+  },
+  "12.16": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Bidirectional LSTM with causal input windows"
+  },
+  "12.17": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "GRU"
+  },
+  "12.18": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Temporal Convolutional Network"
+  },
+  "12.19": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "One-Dimensional CNN"
+  },
+  "12.20": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "CNN-LSTM Hybrid"
+  },
+  "12.21": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Time-Series Transformer"
+  },
+  "12.22": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Temporal Fusion Transformer"
+  },
+  "12.23": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "PatchTST"
+  },
+  "12.24": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "N-BEATS"
+  },
+  "12.25": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "N-HiTS"
+  },
+  "12.26": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Autoencoder"
+  },
+  "12.27": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Variational Autoencoder"
+  },
+  "12.28": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Isolation Forest"
+  },
+  "12.29": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "K-Means Clustering"
+  },
+  "12.30": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "DBSCAN Clustering"
+  },
+  "12.31": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Gaussian Mixture Model"
+  },
+  "12.32": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Self-Supervised Learning"
+  },
+  "12.33": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Online Learning"
+  },
+  "12.34": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Incremental Learning"
+  },
+  "12.35": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Adaptive Learning"
+  },
+  "12.36": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Ensemble Learning"
+  },
+  "12.37": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Model Stacking"
+  },
+  "12.38": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Model Blending"
+  },
+  "12.39": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Mixture of Experts"
+  },
+  "12.40": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Reinforcement Learning"
+  },
+  "12.41": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Deep Q-Network"
+  },
+  "12.42": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Proximal Policy Optimization"
+  },
+  "12.43": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Soft Actor-Critic"
+  },
+  "12.44": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Contextual Multi-Armed Bandit"
+  },
+  "12.45": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Multi-Horizon Forecasting"
+  },
+  "12.46": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Probabilistic Forecasting"
+  },
+  "12.47": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Independent Pattern Discovery"
+  },
+  "12.48": {
+    "category": "Machine Learning and Deep Learning Models",
+    "name": "Feature Selection and Learning"
+  },
+  "13.1": {
+    "category": "Market Regime Strategies",
+    "name": "Bullish Market Regime"
+  },
+  "13.2": {
+    "category": "Market Regime Strategies",
+    "name": "Bearish Market Regime"
+  },
+  "13.3": {
+    "category": "Market Regime Strategies",
+    "name": "Sideways Market Regime"
+  },
+  "13.4": {
+    "category": "Market Regime Strategies",
+    "name": "High Volatility Regime"
+  },
+  "13.5": {
+    "category": "Market Regime Strategies",
+    "name": "Low Volatility Regime"
+  },
+  "13.6": {
+    "category": "Market Regime Strategies",
+    "name": "Trending Market Detection"
+  },
+  "13.7": {
+    "category": "Market Regime Strategies",
+    "name": "Ranging Market Detection"
+  },
+  "13.8": {
+    "category": "Market Regime Strategies",
+    "name": "Market Transition Detection"
+  },
+  "13.9": {
+    "category": "Market Regime Strategies",
+    "name": "Momentum Regime Detection"
+  },
+  "13.10": {
+    "category": "Market Regime Strategies",
+    "name": "Mean Reversion Regime Detection"
+  },
+  "13.11": {
+    "category": "Market Regime Strategies",
+    "name": "Trend Strength Classification"
+  },
+  "13.12": {
+    "category": "Market Regime Strategies",
+    "name": "Volatility Clustering"
+  },
+  "13.13": {
+    "category": "Market Regime Strategies",
+    "name": "Adaptive Strategy Selection"
+  },
+  "13.14": {
+    "category": "Market Regime Strategies",
+    "name": "Regime-Based Model Selection"
+  },
+  "13.15": {
+    "category": "Market Regime Strategies",
+    "name": "Market State Transition Forecasting"
+  },
+  "14.1": {
+    "category": "Time-Based Strategies",
+    "name": "Market Opening Momentum"
+  },
+  "14.2": {
+    "category": "Time-Based Strategies",
+    "name": "First-Hour Trend"
+  },
+  "14.3": {
+    "category": "Time-Based Strategies",
+    "name": "Morning Session Breakout"
+  },
+  "14.4": {
+    "category": "Time-Based Strategies",
+    "name": "Morning Session Reversal"
+  },
+  "14.5": {
+    "category": "Time-Based Strategies",
+    "name": "Midday Consolidation"
+  },
+  "14.6": {
+    "category": "Time-Based Strategies",
+    "name": "Afternoon Breakout"
+  },
+  "14.7": {
+    "category": "Time-Based Strategies",
+    "name": "Afternoon Reversal"
+  },
+  "14.8": {
+    "category": "Time-Based Strategies",
+    "name": "Closing Session Momentum"
+  },
+  "14.9": {
+    "category": "Time-Based Strategies",
+    "name": "End-of-Day Reversal"
+  },
+  "14.10": {
+    "category": "Time-Based Strategies",
+    "name": "Day-of-Week Analysis"
+  },
+  "14.11": {
+    "category": "Time-Based Strategies",
+    "name": "Month-End Analysis"
+  },
+  "14.12": {
+    "category": "Time-Based Strategies",
+    "name": "Opening Gap Analysis"
+  },
+  "14.13": {
+    "category": "Time-Based Strategies",
+    "name": "Gap Up Continuation"
+  },
+  "14.14": {
+    "category": "Time-Based Strategies",
+    "name": "Gap Down Continuation"
+  },
+  "14.15": {
+    "category": "Time-Based Strategies",
+    "name": "Opening Gap Reversal"
+  },
+  "14.16": {
+    "category": "Time-Based Strategies",
+    "name": "Holiday Session Analysis"
+  },
+  "14.17": {
+    "category": "Time-Based Strategies",
+    "name": "Expiry Session Analysis"
+  },
+  "14.18": {
+    "category": "Time-Based Strategies",
+    "name": "Time-of-Day Probability Analysis"
+  },
+  "14.19": {
+    "category": "Time-Based Strategies",
+    "name": "Intraday Seasonality"
+  },
+  "14.20": {
+    "category": "Time-Based Strategies",
+    "name": "Session-Based Strategy Selection"
+  },
+  "15.1": {
+    "category": "Volume-Based Strategies",
+    "name": "VWAP Trend Following"
+  },
+  "15.2": {
+    "category": "Volume-Based Strategies",
+    "name": "VWAP Breakout"
+  },
+  "15.3": {
+    "category": "Volume-Based Strategies",
+    "name": "VWAP Pullback"
+  },
+  "15.4": {
+    "category": "Volume-Based Strategies",
+    "name": "Anchored VWAP"
+  },
+  "15.5": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Breakout"
+  },
+  "15.6": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Spike"
+  },
+  "15.7": {
+    "category": "Volume-Based Strategies",
+    "name": "Relative Volume"
+  },
+  "15.8": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Divergence"
+  },
+  "15.9": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Profile"
+  },
+  "15.10": {
+    "category": "Volume-Based Strategies",
+    "name": "Point of Control"
+  },
+  "15.11": {
+    "category": "Volume-Based Strategies",
+    "name": "Value Area High Rejection"
+  },
+  "15.12": {
+    "category": "Volume-Based Strategies",
+    "name": "Value Area Low Rejection"
+  },
+  "15.13": {
+    "category": "Volume-Based Strategies",
+    "name": "On-Balance Volume"
+  },
+  "15.14": {
+    "category": "Volume-Based Strategies",
+    "name": "Money Flow Index"
+  },
+  "15.15": {
+    "category": "Volume-Based Strategies",
+    "name": "Chaikin Money Flow"
+  },
+  "15.16": {
+    "category": "Volume-Based Strategies",
+    "name": "Accumulation/Distribution Line"
+  },
+  "15.17": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Weighted Moving Average"
+  },
+  "15.18": {
+    "category": "Volume-Based Strategies",
+    "name": "Price Volume Trend"
+  },
+  "15.19": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Climax"
+  },
+  "15.20": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Exhaustion"
+  },
+  "15.21": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Dry-Up"
+  },
+  "15.22": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Spread Analysis"
+  },
+  "15.23": {
+    "category": "Volume-Based Strategies",
+    "name": "Ease of Movement"
+  },
+  "15.24": {
+    "category": "Volume-Based Strategies",
+    "name": "Force Index"
+  },
+  "15.25": {
+    "category": "Volume-Based Strategies",
+    "name": "Volume Oscillator"
+  },
+  "16.1": {
+    "category": "Futures and Options Strategies",
+    "name": "Open Interest Analysis"
+  },
+  "16.2": {
+    "category": "Futures and Options Strategies",
+    "name": "Put-Call Ratio"
+  },
+  "16.3": {
+    "category": "Futures and Options Strategies",
+    "name": "Option Chain Analysis"
+  },
+  "16.4": {
+    "category": "Futures and Options Strategies",
+    "name": "Call Writing Analysis"
+  },
+  "16.5": {
+    "category": "Futures and Options Strategies",
+    "name": "Put Writing Analysis"
+  },
+  "16.6": {
+    "category": "Futures and Options Strategies",
+    "name": "Long Buildup"
+  },
+  "16.7": {
+    "category": "Futures and Options Strategies",
+    "name": "Short Buildup"
+  },
+  "16.8": {
+    "category": "Futures and Options Strategies",
+    "name": "Long Unwinding"
+  },
+  "16.9": {
+    "category": "Futures and Options Strategies",
+    "name": "Short Covering"
+  },
+  "16.10": {
+    "category": "Futures and Options Strategies",
+    "name": "Open Interest Divergence"
+  },
+  "16.11": {
+    "category": "Futures and Options Strategies",
+    "name": "Futures Basis Analysis"
+  },
+  "16.12": {
+    "category": "Futures and Options Strategies",
+    "name": "Futures Rollover Analysis"
+  },
+  "16.13": {
+    "category": "Futures and Options Strategies",
+    "name": "Futures Premium/Discount Analysis"
+  },
+  "16.14": {
+    "category": "Futures and Options Strategies",
+    "name": "Implied Volatility Analysis"
+  },
+  "16.15": {
+    "category": "Futures and Options Strategies",
+    "name": "Implied Volatility Rank"
+  },
+  "16.16": {
+    "category": "Futures and Options Strategies",
+    "name": "Implied Volatility Percentile"
+  },
+  "16.17": {
+    "category": "Futures and Options Strategies",
+    "name": "Volatility Skew"
+  },
+  "16.18": {
+    "category": "Futures and Options Strategies",
+    "name": "Volatility Smile"
+  },
+  "16.19": {
+    "category": "Futures and Options Strategies",
+    "name": "Delta Analysis"
+  },
+  "16.20": {
+    "category": "Futures and Options Strategies",
+    "name": "Gamma Analysis"
+  },
+  "16.21": {
+    "category": "Futures and Options Strategies",
+    "name": "Theta Analysis"
+  },
+  "16.22": {
+    "category": "Futures and Options Strategies",
+    "name": "Vega Analysis"
+  },
+  "16.23": {
+    "category": "Futures and Options Strategies",
+    "name": "Gamma Exposure"
+  },
+  "16.24": {
+    "category": "Futures and Options Strategies",
+    "name": "Max Pain Analysis"
+  },
+  "16.25": {
+    "category": "Futures and Options Strategies",
+    "name": "Options Volume Analysis"
+  },
+  "16.26": {
+    "category": "Futures and Options Strategies",
+    "name": "Strike-wise Support and Resistance"
+  },
+  "16.27": {
+    "category": "Futures and Options Strategies",
+    "name": "Options Momentum"
+  },
+  "16.28": {
+    "category": "Futures and Options Strategies",
+    "name": "Volatility Risk Premium"
+  },
+  "16.29": {
+    "category": "Futures and Options Strategies",
+    "name": "Bull Call Spread"
+  },
+  "16.30": {
+    "category": "Futures and Options Strategies",
+    "name": "Bear Put Spread"
+  },
+  "16.31": {
+    "category": "Futures and Options Strategies",
+    "name": "Bull Put Spread"
+  },
+  "16.32": {
+    "category": "Futures and Options Strategies",
+    "name": "Bear Call Spread"
+  },
+  "16.33": {
+    "category": "Futures and Options Strategies",
+    "name": "Iron Condor"
+  },
+  "16.34": {
+    "category": "Futures and Options Strategies",
+    "name": "Iron Butterfly"
+  },
+  "16.35": {
+    "category": "Futures and Options Strategies",
+    "name": "Long Straddle"
+  },
+  "16.36": {
+    "category": "Futures and Options Strategies",
+    "name": "Short Straddle"
+  },
+  "16.37": {
+    "category": "Futures and Options Strategies",
+    "name": "Long Strangle"
+  },
+  "16.38": {
+    "category": "Futures and Options Strategies",
+    "name": "Short Strangle"
+  },
+  "16.39": {
+    "category": "Futures and Options Strategies",
+    "name": "Calendar Spread"
+  },
+  "16.40": {
+    "category": "Futures and Options Strategies",
+    "name": "Diagonal Spread"
+  },
+  "16.41": {
+    "category": "Futures and Options Strategies",
+    "name": "Butterfly Spread"
+  },
+  "16.42": {
+    "category": "Futures and Options Strategies",
+    "name": "Ratio Spread"
+  },
+  "16.43": {
+    "category": "Futures and Options Strategies",
+    "name": "Delta-Neutral Hedging"
+  },
+  "16.44": {
+    "category": "Futures and Options Strategies",
+    "name": "Gamma Scalping"
+  },
+  "17.1": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Order Book Imbalance"
+  },
+  "17.2": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Bid-Ask Spread Analysis"
+  },
+  "17.3": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Order Flow Imbalance"
+  },
+  "17.4": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Trade Flow Analysis"
+  },
+  "17.5": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Cumulative Volume Delta"
+  },
+  "17.6": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Aggressive Buying Detection"
+  },
+  "17.7": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Aggressive Selling Detection"
+  },
+  "17.8": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Market Depth Analysis"
+  },
+  "17.9": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Liquidity Absorption"
+  },
+  "17.10": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Liquidity Exhaustion"
+  },
+  "17.11": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Microprice Prediction"
+  },
+  "17.12": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Tick Momentum"
+  },
+  "17.13": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Footprint Chart Analysis"
+  },
+  "17.14": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Volume Delta Divergence"
+  },
+  "17.15": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Auction Market Theory"
+  },
+  "17.16": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Market Profile"
+  },
+  "17.17": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Trade Intensity Analysis"
+  },
+  "17.18": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Transaction Cost Modeling"
+  },
+  "17.19": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Spread Mean Reversion"
+  },
+  "17.20": {
+    "category": "Order Flow and Market Microstructure Strategies",
+    "name": "Market Impact Analysis"
+  },
+  "18.1": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "News Sentiment Analysis"
+  },
+  "18.2": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Financial News Classification"
+  },
+  "18.3": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Economic Event Analysis"
+  },
+  "18.4": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "RBI Policy Event Analysis"
+  },
+  "18.5": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Inflation Data Analysis"
+  },
+  "18.6": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Interest Rate Analysis"
+  },
+  "18.7": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "FII/DII Activity"
+  },
+  "18.8": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "India VIX Sentiment"
+  },
+  "18.9": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Market Breadth"
+  },
+  "18.10": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Advance-Decline Ratio"
+  },
+  "18.11": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Sector Rotation"
+  },
+  "18.12": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Relative Sector Strength"
+  },
+  "18.13": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Global Market Correlation"
+  },
+  "18.14": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "USD/INR Correlation"
+  },
+  "18.15": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Crude Oil Correlation"
+  },
+  "18.16": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Gold Price Correlation"
+  },
+  "18.17": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Bond Yield Correlation"
+  },
+  "18.18": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "NIFTY–SENSEX Relationship Analysis"
+  },
+  "18.19": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Index Constituent Strength"
+  },
+  "18.20": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Economic Surprise Analysis"
+  },
+  "18.21": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Cross-Asset Momentum"
+  },
+  "18.22": {
+    "category": "Market Sentiment and Intermarket Strategies",
+    "name": "Intermarket Divergence"
+  },
+  "19.1": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Candlestick + Technical Indicator"
+  },
+  "19.2": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Candlestick + Price Action"
+  },
+  "19.3": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Candlestick + Market Structure"
+  },
+  "19.4": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Trend + Momentum"
+  },
+  "19.5": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Trend + Volatility"
+  },
+  "19.6": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Momentum + Volatility"
+  },
+  "19.7": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Breakout + Volume"
+  },
+  "19.8": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Breakout + Trend Confirmation"
+  },
+  "19.9": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Mean Reversion + Momentum"
+  },
+  "19.10": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Market Regime + Strategy Selection"
+  },
+  "19.11": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Multiple Timeframe Confirmation"
+  },
+  "19.12": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Statistical Model + Technical Indicator"
+  },
+  "19.13": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Machine Learning + Candlestick Knowledge"
+  },
+  "19.14": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Machine Learning + Price Action"
+  },
+  "19.15": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Machine Learning + Market Sentiment"
+  },
+  "19.16": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Machine Learning + Options Data"
+  },
+  "19.17": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Statistical Model + Market Regime"
+  },
+  "19.18": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Adaptive Strategy Weighting"
+  },
+  "19.19": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "Dynamic Model Selection"
+  },
+  "19.20": {
+    "category": "Multi-Strategy Combination Learning",
+    "name": "AI-Discovered Strategy Combinations"
+  },
+  "20.1": {
+    "category": "Risk Management and Trade Management",
+    "name": "Fixed Risk Position Sizing"
+  },
+  "20.2": {
+    "category": "Risk Management and Trade Management",
+    "name": "Percentage-Based Risk Position Sizing"
+  },
+  "20.3": {
+    "category": "Risk Management and Trade Management",
+    "name": "ATR-Based Stop-Loss"
+  },
+  "20.4": {
+    "category": "Risk Management and Trade Management",
+    "name": "Dynamic Stop-Loss"
+  },
+  "20.5": {
+    "category": "Risk Management and Trade Management",
+    "name": "Volatility-Based Stop-Loss"
+  },
+  "20.6": {
+    "category": "Risk Management and Trade Management",
+    "name": "Support/Resistance Stop-Loss"
+  },
+  "20.7": {
+    "category": "Risk Management and Trade Management",
+    "name": "Trailing Stop-Loss"
+  },
+  "20.8": {
+    "category": "Risk Management and Trade Management",
+    "name": "Break-Even Stop-Loss"
+  },
+  "20.9": {
+    "category": "Risk Management and Trade Management",
+    "name": "Profit Protection"
+  },
+  "20.10": {
+    "category": "Risk Management and Trade Management",
+    "name": "Partial Profit Booking"
+  },
+  "20.11": {
+    "category": "Risk Management and Trade Management",
+    "name": "Risk-to-Reward Analysis"
+  },
+  "20.12": {
+    "category": "Risk Management and Trade Management",
+    "name": "Maximum Daily Trade Count"
+  },
+  "20.13": {
+    "category": "Risk Management and Trade Management",
+    "name": "Maximum Daily Loss Limit"
+  },
+  "20.14": {
+    "category": "Risk Management and Trade Management",
+    "name": "Maximum Drawdown Protection"
+  },
+  "20.15": {
+    "category": "Risk Management and Trade Management",
+    "name": "Consecutive Loss Protection"
+  },
+  "20.16": {
+    "category": "Risk Management and Trade Management",
+    "name": "Exposure Management"
+  },
+  "20.17": {
+    "category": "Risk Management and Trade Management",
+    "name": "Daily Profit Target Management"
+  },
+  "20.18": {
+    "category": "Risk Management and Trade Management",
+    "name": "Daily Profit Giveback Protection"
+  },
+  "20.19": {
+    "category": "Risk Management and Trade Management",
+    "name": "Capital Preservation"
+  },
+  "20.20": {
+    "category": "Risk Management and Trade Management",
+    "name": "No-Trade Conditions"
+  },
+  "20.21": {
+    "category": "Risk Management and Trade Management",
+    "name": "Circuit Breaker"
+  },
+  "20.22": {
+    "category": "Risk Management and Trade Management",
+    "name": "Emergency Kill Switch"
+  },
+  "20.23": {
+    "category": "Risk Management and Trade Management",
+    "name": "Slippage Protection"
+  },
+  "20.24": {
+    "category": "Risk Management and Trade Management",
+    "name": "Transaction Cost Optimization"
+  },
+  "20.25": {
+    "category": "Risk Management and Trade Management",
+    "name": "Confidence-Based Trade Filtering"
+  }
+}

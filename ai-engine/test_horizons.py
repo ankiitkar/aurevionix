@@ -58,7 +58,7 @@ def test_incremental(tmp_path):
         assert execute(p, cfg, lambda *a: None)["rows"] == i + 1
 
 
-def test_pipeline(tmp_path):
+def test_separate_jobs(tmp_path):
     import subprocess, sys, os
     from engine import read, save
 
@@ -83,7 +83,6 @@ def test_pipeline(tmp_path):
     cfg = dict(
         action="train",
         dataset="primary",
-        pipeline=True,
         model="auto",
         tuning=1,
         frames=[1, 3, 5, 15, 60, 1440],
@@ -112,8 +111,30 @@ def test_pipeline(tmp_path):
         if action == "train":
             assert len(result["validationRanking"]) == 3
             assert result["coverage"]["completedBars"]["3m"] == 875
-        if action != "test":
-            p = tmp_path / result["nextJob"]
+        assert "nextJob" not in result
+        if action == "train":
+            p = tmp_path / "build"
+            p.mkdir()
+            save(
+                p / "config.json", dict(cfg, action="build", modelId="model", minWin=50)
+            )
+        elif action == "build":
+            p = tmp_path / "test"
+            p.mkdir()
+            save(
+                p / "config.json",
+                dict(
+                    cfg,
+                    action="test",
+                    strategy="build",
+                    candidate=result["candidates"][0]["candidate"],
+                    period="1d",
+                ),
+            )
+    assert len(result["curve"]) == 1
+    from experiments import trade_chart
+
+    assert trade_chart(p, 0)["candles"] == read(p / "example.json")["candles"]
     assert result["trades"] > 0
 
 
@@ -131,3 +152,44 @@ def test_clock(tmp_path):
     os.utime(clock, (ts, ts))
     state(tmp_path, "running", "testing", 50)
     assert item(tmp_path)["elapsed"] >= 9 and item(tmp_path)["remaining"] > 5
+
+
+def test_windows():
+    from experiments import bounds
+
+    days = [str((datetime(2024, 1, 1) + timedelta(days=i)).date()) for i in range(91)]
+    assert bounds(days, dict(period="1m"), 72) == (60, 91)
+    assert bounds(days, dict(period="15d"), 72) == (76, 91)
+    assert bounds(
+        days, dict(period="custom", since="2024-01-04", until="2024-01-05"), 72
+    ) == (3, 5)
+    assert bounds(days, dict(period="reserved"), 72) == (72, 91)
+    assert bounds(["2024-01-05"] * 4 + ["2024-01-08"] * 3, dict(period="1d"), 5) == (
+        4,
+        7,
+    )
+    with pytest.raises(ValueError):
+        bounds(days, dict(period="60m"), 72)
+
+
+def test_sizing():
+    from evaluate import simulate
+
+    prices = np.array([100, 100, 110, 110, 121], dtype=float)
+    cfg = dict(capital=1000, tax=0, fees=0, brokerage=0, slip=0)
+    rules = dict(
+        allocation=1, above=True, entry=0, exit=-1, hold=1, stop=0.2, target=0.3
+    )
+
+    def run(**values):
+        return simulate(
+            (None, prices, prices, prices, prices),
+            np.ones(5),
+            rules,
+            dict(cfg, **values),
+        )
+
+    assert run(capital=99)["trades"] == 0
+    assert run(normalized=True)["returnPct"] == pytest.approx(21)
+    assert run()["net"] == pytest.approx(210)
+    assert run(reinvest=False)["net"] == pytest.approx(199)

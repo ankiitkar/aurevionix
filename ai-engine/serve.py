@@ -11,6 +11,8 @@ if __name__ == "__main__":
         **dotenv_values(".env"),
     }.items():
         if value and name in {
+            "WEB_ORIGIN",
+            "DATABASE_URL",
             "RESEARCH_KEY",
             "AVX_WORKERS",
             "AVX_DATA",
